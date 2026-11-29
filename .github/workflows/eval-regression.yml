@@ -26,8 +26,8 @@ jobs:
           enable-cache: true
       - run: uv python install 3.12
       - run: uv sync --frozen
-      - name: Guardrail unit tests (no LLM)
-        run: uv run pytest -v tests/test_guardrails.py
+      - name: Guardrail + eval-tooling unit tests (no LLM)
+        run: uv run pytest -v tests/test_guardrails.py tests/test_eval_tooling.py
       - name: Threshold gate on committed report
         run: uv run python evals/check_thresholds.py
 
@@ -59,6 +59,8 @@ jobs:
           fi
       - name: Seed telemetry DB
         run: uv run python -m src.telemetry_db
+      - name: Build vector index
+        run: uv run python -m src.rag.indexer
       - name: Run faithfulness eval
         run: uv run python evals/faithfulness_eval.py
       - name: Threshold gate on fresh results

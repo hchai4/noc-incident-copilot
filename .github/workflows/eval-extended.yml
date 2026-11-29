@@ -1,0 +1,97 @@
+name: Eval extended (stress + stability)
+
+# Manual only: both jobs call OpenAI and are too slow / costly for every push.
+# The two jobs are independent; pick which one to run.
+on:
+  workflow_dispatch:
+    inputs:
+      which:
+        description: "What to run"
+        type: choice
+        options: [both, retrieval-stress, judge-stability]
+        default: both
+      concurrency:
+        description: "Retrieval stress: parallel queries (1 = latency, 4+ = load)"
+        default: "1"
+      runs:
+        description: "Judge stability: repeated runs"
+        default: "3"
+
+permissions:
+  contents: read
+
+env:
+  OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+  RETRIEVAL_ABSTAIN_THRESHOLD: "0.5"
+  PYTHONPATH: .
+
+jobs:
+  retrieval-stress:
+    if: inputs.which != 'judge-stability'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - run: uv python install 3.12
+      - run: uv sync --frozen
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-${{ runner.os }}-${{ hashFiles('uv.lock') }}
+      - name: Require API key
+        run: test -n "$OPENAI_API_KEY" || { echo "::error::OPENAI_API_KEY secret is not configured"; exit 1; }
+      - name: Build vector index
+        run: uv run python -m src.rag.indexer
+      - name: Stress test (500 alarms)
+        run: uv run python evals/retrieval_stress.py --concurrency "${{ inputs.concurrency }}"
+      - name: Job summary
+        if: always()
+        run: |
+          uv run python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json, pathlib
+          p = pathlib.Path("evals/retrieval_stress_results.json")
+          if p.exists():
+              d = json.loads(p.read_text()); l = d["latency_ms"]; q = d["quality"]
+              print("### Retrieval stress")
+              print(f"queries={d['queries']} concurrency={d['concurrency']} qps={d['throughput_qps']}")
+              print(f"\nP50 {l['p50']} ms / P95 {l['p95']} ms / P99 {l['p99']} ms")
+              print(f"\nRecall@1 {q['recall@1']} / Recall@{d['k']} {q.get('recall@' + str(d['k']))} / MRR {q['mrr']}")
+              print("\nShared GitHub runners are noisy: use these latencies for trend, not as absolute numbers.")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: retrieval-stress-results
+          path: evals/retrieval_stress_results.json
+
+  judge-stability:
+    if: inputs.which != 'retrieval-stress'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - run: uv python install 3.12
+      - run: uv sync --frozen
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-${{ runner.os }}-${{ hashFiles('uv.lock') }}
+      - name: Require API key
+        run: test -n "$OPENAI_API_KEY" || { echo "::error::OPENAI_API_KEY secret is not configured"; exit 1; }
+      - name: Seed telemetry DB
+        run: uv run python -m src.telemetry_db
+      - name: Build vector index
+        run: uv run python -m src.rag.indexer
+      - name: Judge stability (46 scenarios)
+        run: uv run python evals/faithfulness_stability.py --runs "${{ inputs.runs }}" --min-faith-mean 0.85
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: faithfulness-stability-results
+          path: evals/faithfulness_stability_results.json
