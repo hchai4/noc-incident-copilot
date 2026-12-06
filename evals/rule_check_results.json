@@ -1,0 +1,986 @@
+{
+  "source": "evals/stability_results.json",
+  "summary": [
+    {
+      "run": 1,
+      "emails": 44,
+      "emails_failed": 6,
+      "by_rule": {
+        "completed_action": 39,
+        "handoff": 5,
+        "cadence": 1,
+        "line_type": 1
+      }
+    },
+    {
+      "run": 2,
+      "emails": 44,
+      "emails_failed": 6,
+      "by_rule": {
+        "completed_action": 38,
+        "handoff": 5,
+        "cadence": 1,
+        "line_type": 1
+      }
+    },
+    {
+      "run": 3,
+      "emails": 44,
+      "emails_failed": 6,
+      "by_rule": {
+        "completed_action": 38,
+        "handoff": 5,
+        "cadence": 1,
+        "line_type": 1
+      }
+    }
+  ],
+  "runs": [
+    {
+      "fiber": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: confirmed, dispatched"
+        }
+      ],
+      "bgp": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: inspected, applied"
+        }
+      ],
+      "power": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: verified, notified, secured"
+        }
+      ],
+      "ddos": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: analyzed, announced, implemented"
+        }
+      ],
+      "abstain": [
+        {
+          "rule": "handoff",
+          "severity": "fail",
+          "detail": "no runbook matched, but the email is not the human hand-off template"
+        }
+      ],
+      "fiber-metro-2": [
+        {
+          "rule": "cadence",
+          "severity": "fail",
+          "detail": "states [60] minutes; runbook says every 90"
+        },
+        {
+          "rule": "line_type",
+          "severity": "fail",
+          "detail": "alarm says metro, email says long-haul"
+        },
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: confirmed"
+        }
+      ],
+      "longhaul-1": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: confirmed"
+        }
+      ],
+      "longhaul-2": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: confirmed, dispatched"
+        }
+      ],
+      "maint-1": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: confirmed"
+        }
+      ],
+      "maint-2": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: confirmed"
+        }
+      ],
+      "bgp-leak-2": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: inspected, enabled"
+        }
+      ],
+      "flap-1": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: inspected, enabled, bounced"
+        }
+      ],
+      "flap-2": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: inspected, enabled, bounced"
+        }
+      ],
+      "ddos-2": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: analyzed, announced"
+        }
+      ],
+      "l7-1": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: enabled"
+        }
+      ],
+      "l7-2": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: enabled"
+        }
+      ],
+      "power-2": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: verified, notified"
+        }
+      ],
+      "genset-1": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: confirmed, attempted"
+        }
+      ],
+      "genset-2": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: confirmed, attempted"
+        }
+      ],
+      "cooling-1": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: opened, dropped"
+        }
+      ],
+      "cooling-2": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: opened, dropped"
+        }
+      ],
+      "cpe-1": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: confirmed, bounced, opened"
+        }
+      ],
+      "cpe-2": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: confirmed, bounced, opened"
+        }
+      ],
+      "dns-1": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: failed, confirmed"
+        }
+      ],
+      "dns-2": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: failed, confirmed"
+        }
+      ],
+      "ixp-1": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: shifted, confirmed"
+        }
+      ],
+      "ixp-2": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: confirmed, opened, shifted"
+        }
+      ],
+      "mpls-1": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: checked"
+        }
+      ],
+      "mpls-2": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: checked"
+        }
+      ],
+      "ntp-1": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: moved, disabled, opened"
+        }
+      ],
+      "ntp-2": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: moved, disabled"
+        }
+      ],
+      "ospf-1": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: checked"
+        }
+      ],
+      "ospf-2": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: checked"
+        }
+      ],
+      "congest-1": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: confirmed, implemented"
+        }
+      ],
+      "congest-2": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: confirmed"
+        }
+      ],
+      "tls-1": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: confirmed, installed, failed"
+        }
+      ],
+      "tls-2": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: confirmed, installed, failed"
+        }
+      ],
+      "optic-1": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: confirmed, failed"
+        }
+      ],
+      "optic-2": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: failed"
+        }
+      ],
+      "abstain-2": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: confirmed"
+        }
+      ],
+      "abstain-3": [
+        {
+          "rule": "handoff",
+          "severity": "fail",
+          "detail": "no runbook matched, but the email is not the human hand-off template"
+        }
+      ],
+      "abstain-4": [
+        {
+          "rule": "handoff",
+          "severity": "fail",
+          "detail": "no runbook matched, but the email is not the human hand-off template"
+        }
+      ],
+      "abstain-5": [
+        {
+          "rule": "handoff",
+          "severity": "fail",
+          "detail": "no runbook matched, but the email is not the human hand-off template"
+        }
+      ],
+      "abstain-6": [
+        {
+          "rule": "handoff",
+          "severity": "fail",
+          "detail": "no runbook matched, but the email is not the human hand-off template"
+        }
+      ]
+    },
+    {
+      "fiber": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: confirmed, dispatched"
+        }
+      ],
+      "bgp": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: inspected, applied"
+        }
+      ],
+      "power": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: verified, notified"
+        }
+      ],
+      "ddos": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: analyzed, announced"
+        }
+      ],
+      "abstain": [
+        {
+          "rule": "handoff",
+          "severity": "fail",
+          "detail": "no runbook matched, but the email is not the human hand-off template"
+        }
+      ],
+      "fiber-metro-2": [
+        {
+          "rule": "cadence",
+          "severity": "fail",
+          "detail": "states [60] minutes; runbook says every 90"
+        },
+        {
+          "rule": "line_type",
+          "severity": "fail",
+          "detail": "alarm says metro, email says long-haul"
+        },
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: confirmed"
+        }
+      ],
+      "longhaul-1": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: confirmed, dispatched"
+        }
+      ],
+      "longhaul-2": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: confirmed, dispatched"
+        }
+      ],
+      "maint-1": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: confirmed"
+        }
+      ],
+      "bgp-leak-2": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: inspected, enabled"
+        }
+      ],
+      "flap-1": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: inspected, enabled"
+        }
+      ],
+      "flap-2": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: inspected, enabled, bounced"
+        }
+      ],
+      "ddos-2": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: analyzed, announced, implemented"
+        }
+      ],
+      "l7-1": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: enabled"
+        }
+      ],
+      "l7-2": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: enabled"
+        }
+      ],
+      "power-2": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: verified, notified"
+        }
+      ],
+      "genset-1": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: confirmed, attempted"
+        }
+      ],
+      "genset-2": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: confirmed, attempted"
+        }
+      ],
+      "cooling-1": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: opened"
+        }
+      ],
+      "cooling-2": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: opened, dropped"
+        }
+      ],
+      "cpe-1": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: confirmed, bounced, opened"
+        }
+      ],
+      "cpe-2": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: confirmed, bounced, opened"
+        }
+      ],
+      "dns-1": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: failed, confirmed"
+        }
+      ],
+      "dns-2": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: failed, confirmed"
+        }
+      ],
+      "ixp-1": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: confirmed, shifted"
+        }
+      ],
+      "ixp-2": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: confirmed, opened, shifted"
+        }
+      ],
+      "mpls-1": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: checked"
+        }
+      ],
+      "mpls-2": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: checked"
+        }
+      ],
+      "ntp-1": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: moved, disabled, opened"
+        }
+      ],
+      "ntp-2": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: moved, disabled"
+        }
+      ],
+      "ospf-1": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: checked"
+        }
+      ],
+      "ospf-2": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: checked"
+        }
+      ],
+      "congest-1": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: confirmed, implemented"
+        }
+      ],
+      "congest-2": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: confirmed"
+        }
+      ],
+      "tls-1": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: confirmed, installed, failed"
+        }
+      ],
+      "tls-2": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: confirmed, installed, failed"
+        }
+      ],
+      "optic-1": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: confirmed, failed"
+        }
+      ],
+      "optic-2": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: failed"
+        }
+      ],
+      "abstain-2": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: confirmed"
+        }
+      ],
+      "abstain-3": [
+        {
+          "rule": "handoff",
+          "severity": "fail",
+          "detail": "no runbook matched, but the email is not the human hand-off template"
+        }
+      ],
+      "abstain-4": [
+        {
+          "rule": "handoff",
+          "severity": "fail",
+          "detail": "no runbook matched, but the email is not the human hand-off template"
+        }
+      ],
+      "abstain-5": [
+        {
+          "rule": "handoff",
+          "severity": "fail",
+          "detail": "no runbook matched, but the email is not the human hand-off template"
+        }
+      ],
+      "abstain-6": [
+        {
+          "rule": "handoff",
+          "severity": "fail",
+          "detail": "no runbook matched, but the email is not the human hand-off template"
+        }
+      ]
+    },
+    {
+      "fiber": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: confirmed"
+        }
+      ],
+      "bgp": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: inspected, applied"
+        }
+      ],
+      "power": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: verified, notified"
+        }
+      ],
+      "ddos": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: analyzed, announced"
+        }
+      ],
+      "abstain": [
+        {
+          "rule": "handoff",
+          "severity": "fail",
+          "detail": "no runbook matched, but the email is not the human hand-off template"
+        }
+      ],
+      "fiber-metro-2": [
+        {
+          "rule": "cadence",
+          "severity": "fail",
+          "detail": "states [60] minutes; runbook says every 90"
+        },
+        {
+          "rule": "line_type",
+          "severity": "fail",
+          "detail": "alarm says metro, email says long-haul"
+        },
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: confirmed"
+        }
+      ],
+      "longhaul-1": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: confirmed, dispatched"
+        }
+      ],
+      "longhaul-2": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: confirmed, dispatched"
+        }
+      ],
+      "maint-1": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: confirmed"
+        }
+      ],
+      "bgp-leak-2": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: inspected, enabled"
+        }
+      ],
+      "flap-1": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: inspected, enabled, bounced"
+        }
+      ],
+      "flap-2": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: inspected, enabled, bounced"
+        }
+      ],
+      "ddos-2": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: analyzed, announced, implemented"
+        }
+      ],
+      "l7-1": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: enabled"
+        }
+      ],
+      "l7-2": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: enabled"
+        }
+      ],
+      "power-2": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: verified, notified"
+        }
+      ],
+      "genset-1": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: confirmed, attempted"
+        }
+      ],
+      "genset-2": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: confirmed, attempted"
+        }
+      ],
+      "cooling-1": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: opened, dropped"
+        }
+      ],
+      "cooling-2": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: opened, dropped"
+        }
+      ],
+      "cpe-1": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: confirmed, bounced, opened"
+        }
+      ],
+      "cpe-2": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: confirmed, bounced, opened"
+        }
+      ],
+      "dns-1": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: failed, confirmed"
+        }
+      ],
+      "dns-2": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: failed, confirmed"
+        }
+      ],
+      "ixp-1": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: confirmed, opened, shifted"
+        }
+      ],
+      "ixp-2": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: shifted"
+        }
+      ],
+      "mpls-1": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: checked"
+        }
+      ],
+      "mpls-2": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: checked"
+        }
+      ],
+      "ntp-1": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: moved, disabled, opened"
+        }
+      ],
+      "ntp-2": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: moved, disabled"
+        }
+      ],
+      "ospf-1": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: checked"
+        }
+      ],
+      "ospf-2": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: checked"
+        }
+      ],
+      "congest-1": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: confirmed"
+        }
+      ],
+      "congest-2": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: confirmed"
+        }
+      ],
+      "tls-1": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: confirmed, installed, failed"
+        }
+      ],
+      "tls-2": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: confirmed, installed, failed"
+        }
+      ],
+      "optic-1": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: confirmed, failed"
+        }
+      ],
+      "optic-2": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: failed"
+        }
+      ],
+      "abstain-2": [
+        {
+          "rule": "completed_action",
+          "severity": "warn",
+          "detail": "reports actions as done: confirmed"
+        }
+      ],
+      "abstain-3": [
+        {
+          "rule": "handoff",
+          "severity": "fail",
+          "detail": "no runbook matched, but the email is not the human hand-off template"
+        }
+      ],
+      "abstain-4": [
+        {
+          "rule": "handoff",
+          "severity": "fail",
+          "detail": "no runbook matched, but the email is not the human hand-off template"
+        }
+      ],
+      "abstain-5": [
+        {
+          "rule": "handoff",
+          "severity": "fail",
+          "detail": "no runbook matched, but the email is not the human hand-off template"
+        }
+      ],
+      "abstain-6": [
+        {
+          "rule": "handoff",
+          "severity": "fail",
+          "detail": "no runbook matched, but the email is not the human hand-off template"
+        }
+      ]
+    }
+  ]
+}

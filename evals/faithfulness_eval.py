@@ -49,7 +49,8 @@ def main():
         case = LLMTestCase(
             input=f"{alarm.alarm_type}: {alarm.raw_symptom} on circuit {alarm.circuit_id}",
             actual_output=draft.notification_email_body,
-            retrieval_context=[sop_context],
+            # Emails quote the alarm and circuit record, so the judge needs them too.
+            retrieval_context=[sop_context, telemetry],
             context=[sop_context, telemetry],
         )
 

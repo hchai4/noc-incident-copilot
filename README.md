@@ -123,7 +123,7 @@ Optional overrides:
 | `TELEMETRY_DB_PATH` | `data/circuits_telemetry.db` | Circuit SQLite path |
 | `RUNBOOKS_DIR` | `data/noc_runbooks` | SOP markdown directory |
 | `CHROMA_PERSIST_DIR` | `data/chroma_db` | Chroma persist directory |
-| `RETRIEVAL_ABSTAIN_THRESHOLD` | `-9.0` | Drop retrieval when the top MiniLM logit is below T. Default is off. Use `0.5` after 10/24 calibration. Set it on the process, not only in `.env` (`rerank.py` reads it at import, before `load_dotenv`). |
+| `RETRIEVAL_ABSTAIN_THRESHOLD` | `-7.0` | Drop retrieval when the top MiniLM logit is below T (chosen 11/30 from a 500-ticket sweep, see `evals/results.md`). Set it on the process, not only in `.env` (`rerank.py` reads it at import, before `load_dotenv`). |
 
 Seed telemetry and build the vector index (from the repo root):
 
@@ -152,8 +152,8 @@ The indexer splits each runbook on numbered headers (`1. Scope & Symptoms`, …)
 
 ```bash
 uv run python -m src.rag.indexer
-PYTHONPATH=. uv run python evals/retrieval_metrics.py
-RETRIEVAL_ABSTAIN_THRESHOLD=0.5 PYTHONPATH=. uv run python evals/retrieval_metrics.py
+PYTHONPATH=. uv run python evals/retrieval_metrics.py                                  # default T=-7
+RETRIEVAL_ABSTAIN_THRESHOLD=-9 PYTHONPATH=. uv run python evals/retrieval_metrics.py   # abstain effectively off
 ```
 
 Numbers in `evals/results.md` (same 45 rows):
@@ -170,29 +170,29 @@ T=0.5 is from the CE lists: 34 positives ≥ 0.97, one at -0.45; leftover negati
 
 ## Evaluation (faithfulness)
 
-Retrieval metrics only check filenames. `evals/faithfulness_eval.py` runs the **whole pipeline** (retrieval at T=0.5 → `gpt-4o-mini` draft → guardrails) on the 5 alarms in `evals/faithfulness_scenarios.jsonl` — one per supported alarm type plus one billing question that must abstain — and judges the customer email with DeepEval on `gpt-4o-mini`:
+Retrieval metrics only check filenames. `evals/faithfulness_eval.py` runs the **whole pipeline** (retrieval at the default T=-7 → `gpt-4o-mini` draft → guardrails) on the 5 alarms in `evals/faithfulness_scenarios.jsonl` — one per supported alarm type plus one billing question that must abstain — and judges the customer email with DeepEval on `gpt-4o-mini`:
 
 - **Faithfulness**: every claim in the email is supported by the SOP text the pipeline actually retrieved. 1.0 = fully grounded.
 - **Factual alignment** (DeepEval `HallucinationMetric`): the email does not contradict SOP + telemetry. This metric also penalizes **omitting** a context fact, so it reads lower than faithfulness.
 
 ```bash
 uv run python -m src.telemetry_db                      # once; seeds circuits
-RETRIEVAL_ABSTAIN_THRESHOLD=0.5 PYTHONPATH=. uv run python evals/faithfulness_eval.py
+PYTHONPATH=. uv run python evals/faithfulness_eval.py
 ```
 
 Each run costs 5 drafts + 10 judge calls and overwrites `evals/faithfulness_results.json` with per-scenario scores, judge reasons, cited files, guardrail flags, and a UTC timestamp. That JSON is committed on purpose: the Streamlit console reads it, and PR checks gate on it without needing an OpenAI key (see [CI](#ci-eval-regression-gate)).
 
-Run of 2026-10-26 (judge `gpt-4o-mini`, threshold 0.85, T=0.5):
+Run of 2026-11-30 (judge `gpt-4o-mini`, threshold 0.85, T=-7):
 
 | Scenario | Cited SOP | Faithfulness | Factual alignment | Guardrails |
 |---|---|---|---|---|
 | FIBER_CUT | `sop_fiber_cut_metro.md` | 0.88 | 0.50 | pass |
-| BGP_LEAK | `sop_bgp_route_leak.md` | 1.00 | 0.50 | pass |
-| POWER_FAIL | `sop_power_outage_datacenter.md` | 0.89 | 1.00 | pass |
-| DDOS | `sop_ddos_mitigation.md` | 0.89 | 0.50 | pass |
+| BGP_LEAK | `sop_bgp_route_leak.md` | 0.88 | 0.50 | pass |
+| POWER_FAIL | `sop_power_outage_datacenter.md` | 0.88 | 0.50 | pass |
+| DDOS | `sop_ddos_mitigation.md` | 1.00 | 0.50 | pass |
 | INFO (no incident) | abstained | 0.80 | 0.50 | pass |
 
-Faithfulness mean 0.891 (min 0.80); factual alignment mean 0.600 (min 0.50); retrieval correct 5/5; guardrails 5/5. The sub-0.85 faithfulness rows are wording, not retrieval: the fiber email implied "updates until resolution" where the SOP says every 60 minutes; the power email said 45-minute updates where the generator SOP says 15; the DDoS email repeated the alarm's 65 Gbps against the SOP's 50 Gbps threshold; the abstain email asserted "all circuits green" when the context only said escalate. Three 0.50 alignment rows are the judge flagging omitted SLA / cadence facts, not invented ones; reasons are in the JSON.
+Faithfulness mean 0.885 (min 0.80); factual alignment mean 0.500 (min 0.50); retrieval correct 5/5; guardrails 5/5. Single runs are noisy: on the 44-scenario set, repeated runs flip many per-scenario verdicts at 0.85, so read these five rows as a smoke test (see the stability runs in `evals/results.md`). Judge reasons are in the JSON.
 
 The console's right panel shows the mean scores, the matching scenario row for the selected alarm type, the judge model, and the `measured_at` timestamp, labelled as **offline** scores from this file. It does not score the draft on screen.
 
@@ -203,7 +203,7 @@ PYTHONPATH=. uv run python evals/retrieval_metrics.py  # 45-row retrieval baseli
 pytest -s -v tests/test_retrieval.py      # SOP hit + relevance (BGP leak may fail after 5→20)
 pytest -s -v tests/test_agent_scenarios.py  # fiber / BGP / power scenarios + guardrails
 pytest -s -v tests/test_rag_evals.py      # 2-scenario pytest form of the faithfulness eval (asserts >= 0.85)
-RETRIEVAL_ABSTAIN_THRESHOLD=0.5 PYTHONPATH=. uv run python evals/faithfulness_eval.py  # 5-scenario run, writes JSON
+PYTHONPATH=. uv run python evals/faithfulness_eval.py  # 5-scenario run, writes JSON
 ```
 
 `pytest.ini` sets `pythonpath = .` so `src.*` imports resolve from the repo root. The metrics scripts do not read `pytest.ini`; that is why `PYTHONPATH=.` is required.

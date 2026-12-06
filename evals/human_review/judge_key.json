@@ -1,0 +1,230 @@
+{
+  "threshold": 0.85,
+  "cases": {
+    "C01": {
+      "id": "abstain-6",
+      "faithfulness": 1.0,
+      "alignment": 1.0,
+      "faithfulness_reason": "The score is 1.00 because there are no contradictions present, indicating that the actual output aligns perfectly with the retrieval context.",
+      "alignment_reason": "The score is 1.00 because the actual output fully aligns with the provided context, confirming the need to escalate to a human operator and accurately identifying the Incident ID and Circuit ID.",
+      "expected_sop": null,
+      "cited_files": [],
+      "retrieval_correct": true
+    },
+    "C02": {
+      "id": "cooling-1",
+      "faithfulness": 0.778,
+      "alignment": 0.5,
+      "faithfulness_reason": "The score is 0.78 because the actual output incorrectly states that updates should be sent every 30 minutes until the inlet temperature is under 27°C, while the retrieval context specifies that updates should continue until the hall temperature is under 27°C. Additionally, it fails to acknowledge that initial alerts are required within 15 minutes when the inlet temperature exceeds 32°C.",
+      "alignment_reason": "The score is 0.50 because the actual output aligns with the context regarding the cooling failure symptoms but contradicts the timing of the alert, leading to a moderate level of inconsistency.",
+      "expected_sop": "sop_cooling_failure.md",
+      "cited_files": [
+        "sop_cooling_failure.md",
+        "sop_power_outage_datacenter.md"
+      ],
+      "retrieval_correct": true
+    },
+    "C03": {
+      "id": "ixp-1",
+      "faithfulness": 0.75,
+      "alignment": 1.0,
+      "faithfulness_reason": "The score is 0.75 because the actual output introduces the concept of an 'err-disabled' status, which is not mentioned in the retrieval context, and it also incorrectly implies that this status affects all peers on the Equinix LA1 exchange fabric, which is not confirmed.",
+      "alignment_reason": "The score is 1.00 because the actual output fully aligns with the provided context, confirming the IX switch port's err-disabled status and the notification cadence without any contradictions.",
+      "expected_sop": "sop_ixp_port_down.md",
+      "cited_files": [
+        "sop_ixp_port_down.md",
+        "sop_peering_congestion.md"
+      ],
+      "retrieval_correct": true
+    },
+    "C04": {
+      "id": "congest-1",
+      "faithfulness": 1.0,
+      "alignment": 0.5,
+      "faithfulness_reason": "The score is 1.00 because there are no contradictions present, indicating that the actual output aligns perfectly with the retrieval context.",
+      "alignment_reason": "The score is 0.50 because the actual output aligns with the context regarding the utilization and BGP session status, but contradicts the timing of the next scheduled communication, leading to a moderate level of inconsistency.",
+      "expected_sop": "sop_peering_congestion.md",
+      "cited_files": [
+        "sop_peering_congestion.md",
+        "sop_bgp_session_flap.md"
+      ],
+      "retrieval_correct": true
+    },
+    "C05": {
+      "id": "dns-2",
+      "faithfulness": 0.8,
+      "alignment": 0.5,
+      "faithfulness_reason": "The score is 0.80 because the actual output states a query latency of 900 ms, which contradicts the SOP-NET-10 protocol that specifies resolver clusters should stop answering or show latency above 500 ms.",
+      "alignment_reason": "The score is 0.50 because the actual output aligns with the context regarding resolver cluster query latency but contradicts the timing of updates, leading to a moderate level of inconsistency.",
+      "expected_sop": "sop_dns_resolver_outage.md",
+      "cited_files": [
+        "sop_dns_resolver_outage.md",
+        "sop_ntp_clock_skew.md"
+      ],
+      "retrieval_correct": true
+    },
+    "C06": {
+      "id": "congest-2",
+      "faithfulness": 1.0,
+      "alignment": 1.0,
+      "faithfulness_reason": "The score is 1.00 because there are no contradictions present, indicating that the actual output aligns perfectly with the retrieval context.",
+      "alignment_reason": "The score is 1.00 because the actual output fully aligns with the provided context, confirming the details about the incident and the notification cadence without any contradictions.",
+      "expected_sop": "sop_peering_congestion.md",
+      "cited_files": [
+        "sop_peering_congestion.md",
+        "sop_ixp_port_down.md"
+      ],
+      "retrieval_correct": true
+    },
+    "C07": {
+      "id": "ntp-1",
+      "faithfulness": 0.75,
+      "alignment": 0.5,
+      "faithfulness_reason": "The score is 0.75 because the actual output incorrectly states that the holdover has expired when the protocol advises to hold over on the oven-controlled oscillator if the GNSS antenna has lost lock. Additionally, it misrepresents the SOP-NET-11 protocol by implying that it involves disabling nodes with offsets exceeding 100 ms, which is not mentioned in the context.",
+      "alignment_reason": "The score is 0.50 because the actual output aligns with the context regarding symptoms but contradicts the timing of communication updates, indicating partial accuracy.",
+      "expected_sop": "sop_ntp_clock_skew.md",
+      "cited_files": [
+        "sop_ntp_clock_skew.md",
+        "sop_tls_certificate_expiry.md"
+      ],
+      "retrieval_correct": true
+    },
+    "C08": {
+      "id": "ixp-2",
+      "faithfulness": 0.889,
+      "alignment": 0.5,
+      "faithfulness_reason": "The score is 0.89 because the actual output states that the IX port going down is due to unannounced maintenance, which contradicts the retrieval context that specifies notifications are required for such maintenance.",
+      "alignment_reason": "The score is 0.50 because while the actual output correctly reflects the IX port maintenance and the unaffected customer circuits, it contradicts the context regarding the mandatory client notification cadence, leading to a partial alignment.",
+      "expected_sop": "sop_ixp_port_down.md",
+      "cited_files": [
+        "sop_ixp_port_down.md",
+        "sop_customer_cpe_down.md"
+      ],
+      "retrieval_correct": true
+    },
+    "C09": {
+      "id": "abstain-4",
+      "faithfulness": 0.8,
+      "alignment": 1.0,
+      "faithfulness_reason": "The score is 0.80 because the actual output implies that the NOC escalated the issue, while the context only states that escalation to a human operator is required without confirming that it actually occurred.",
+      "alignment_reason": "The score is 1.00 because the actual output fully aligns with the provided context, confirming the need for a colocation access badge and the escalation to a human operator without any contradictions.",
+      "expected_sop": null,
+      "cited_files": [],
+      "retrieval_correct": true
+    },
+    "C10": {
+      "id": "mpls-2",
+      "faithfulness": 0.833,
+      "alignment": 1.0,
+      "faithfulness_reason": "The score is 0.83 because the actual output incorrectly implies that L3VPN labels are missing due to an LDP session drop, while the retrieval context only states that the SOP-NET-18 protocol applies when L3VPN labels are missing, without specifying the cause.",
+      "alignment_reason": "The score is 1.00 because the actual output fully aligns with the provided context, confirming the absence of L3VPN labels after an LDP session drop and the 30-minute update notification cadence, with no contradictions present.",
+      "expected_sop": "sop_mpls_lsp_down.md",
+      "cited_files": [
+        "sop_mpls_lsp_down.md",
+        "sop_bgp_session_flap.md"
+      ],
+      "retrieval_correct": true
+    },
+    "C11": {
+      "id": "power",
+      "faithfulness": 0.9,
+      "alignment": 1.0,
+      "faithfulness_reason": "The score is 0.90 because the actual output incorrectly states that clients must be notified within 45 minutes of a generator fail-to-start situation, while the retrieval context clearly specifies a 10-minute notification requirement.",
+      "alignment_reason": "The score is 1.00 because the actual output fully agrees with the provided context, confirming that the automatic transfer switch engages the generator and that monitoring actions are taken, with no contradictions present.",
+      "expected_sop": "sop_power_outage_datacenter.md",
+      "cited_files": [
+        "sop_power_outage_datacenter.md",
+        "sop_generator_fail_over.md"
+      ],
+      "retrieval_correct": true
+    },
+    "C12": {
+      "id": "abstain",
+      "faithfulness": 0.8,
+      "alignment": 0.5,
+      "faithfulness_reason": "The score is 0.80 because the actual output claims that all circuits are green and no alarms are detected, which contradicts the context stating there are no matching SOPs.",
+      "alignment_reason": "The score is 0.50 because while the actual output aligns with the context regarding the circuits being green and no alarm, it contradicts the instruction not to invent mitigation from a runbook by mentioning escalation to a human operator without justification.",
+      "expected_sop": null,
+      "cited_files": [],
+      "retrieval_correct": true
+    },
+    "C13": {
+      "id": "cooling-2",
+      "faithfulness": 0.857,
+      "alignment": 0.5,
+      "faithfulness_reason": "The score is 0.86 because the actual output states that the hot aisle temperature exceeds 33°C, which contradicts the retrieval context's requirement for an alert to be sent within 15 minutes if the inlet temperature exceeds 32°C.",
+      "alignment_reason": "The score is 0.50 because the actual output aligns with the context regarding symptoms of cooling failure and actions taken, but it fails to mention the mandatory initial alert within 15 minutes, indicating partial compliance with the context.",
+      "expected_sop": "sop_cooling_failure.md",
+      "cited_files": [
+        "sop_cooling_failure.md",
+        "sop_generator_fail_over.md"
+      ],
+      "retrieval_correct": true
+    },
+    "C14": {
+      "id": "optic-2",
+      "faithfulness": 0.714,
+      "alignment": 0.5,
+      "faithfulness_reason": "The score is 0.71 because the actual output incorrectly claims the OTDR trace is normal, failing to confirm its cleanliness for a DWDM failure, and it misstates the update frequency for a DWDM failure as every 60 minutes instead of the required 45 minutes.",
+      "alignment_reason": "The score is 0.50 because the actual output partially aligns with the context regarding the SOP for transponder failure, but contradicts the context by incorrectly attributing the incident to a transponder failure instead of a physical cable cut.",
+      "expected_sop": "sop_transponder_failure.md",
+      "cited_files": [
+        "sop_transponder_failure.md",
+        "sop_fiber_cut_metro.md"
+      ],
+      "retrieval_correct": true
+    },
+    "C15": {
+      "id": "bgp",
+      "faithfulness": 1.0,
+      "alignment": 0.5,
+      "faithfulness_reason": "The score is 1.00 because there are no contradictions present, indicating that the actual output aligns perfectly with the retrieval context.",
+      "alignment_reason": "The score is 0.50 because the actual output aligns with the context regarding BGP route leak mitigation but fails to mention the specific SLA recovery objective of 1 hour, indicating partial adherence to the provided information.",
+      "expected_sop": "sop_bgp_route_leak.md",
+      "cited_files": [
+        "sop_bgp_route_leak.md",
+        "sop_ospf_adjacency_down.md"
+      ],
+      "retrieval_correct": true
+    },
+    "C16": {
+      "id": "fiber-metro-2",
+      "faithfulness": 0.5,
+      "alignment": 0.5,
+      "faithfulness_reason": "The score is 0.50 because the actual output incorrectly states actions and updates related to metro and long-haul incidents, contradicting the context which specifies different protocols for each, such as confirming LOS on different systems and varying update frequencies.",
+      "alignment_reason": "The score is 0.50 because while the actual output correctly aligns with the context regarding the metro fiber cut incident, it contradicts the context by incorrectly referencing a Loss of Signal on a long-haul line system, which is not relevant to the incident described.",
+      "expected_sop": "sop_fiber_cut_metro.md",
+      "cited_files": [
+        "sop_fiber_cut_longhaul.md",
+        "sop_fiber_cut_metro.md"
+      ],
+      "retrieval_correct": false
+    },
+    "C17": {
+      "id": "flap-1",
+      "faithfulness": 1.0,
+      "alignment": 0.5,
+      "faithfulness_reason": "The score is 1.00 because there are no contradictions present, indicating that the actual output aligns perfectly with the retrieval context.",
+      "alignment_reason": "The score is 0.50 because the actual output aligns with the context regarding the BGP neighbor incident but contradicts the recovery objective timeframe, leading to a moderate level of inconsistency.",
+      "expected_sop": "sop_bgp_session_flap.md",
+      "cited_files": [
+        "sop_bgp_session_flap.md",
+        "sop_bgp_route_leak.md"
+      ],
+      "retrieval_correct": true
+    },
+    "C18": {
+      "id": "cpe-1",
+      "faithfulness": 0.667,
+      "alignment": 0.5,
+      "faithfulness_reason": "The score is 0.67 because the actual output incorrectly addresses the health of the access ring and core, which is not mentioned in the retrieval context. Additionally, it assumes confirmation of the operational status of the PE interface and access NID, while the retrieval context only discusses immediate actions without confirming their status. Lastly, the actual output fails to specify the next scheduled communication time, which is not provided in the retrieval context.",
+      "alignment_reason": "The score is 0.50 because the actual output aligns with the context regarding the status of the customer attachment protocol and network health, but it contradicts the context by not providing clarity on the customer LAN's reachability or local ownership acceptance, which is essential for accurate updates.",
+      "expected_sop": "sop_customer_cpe_down.md",
+      "cited_files": [
+        "sop_customer_cpe_down.md",
+        "sop_ixp_port_down.md"
+      ],
+      "retrieval_correct": true
+    }
+  }
+}

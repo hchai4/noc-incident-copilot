@@ -12,6 +12,13 @@ from src.telemetry_db import get_circuit_details
 
 load_dotenv()
 
+# Sent verbatim when no SOP matches: no incident layout and no model-written claims.
+HUMAN_HANDOFF_EMAIL = """Hello,
+
+Thank you for your message. A human operator will handle it and follow up with you directly.
+
+NOC Team"""
+
 
 class IncidentAgent:
     def __init__(self, model_name: str = "gpt-4o-mini", client=None):
@@ -97,5 +104,10 @@ Draft the formal customer notification following the IncidentNotificationDraft s
 
         # Step 5: Deterministic Guardrail Gate & Remediation
         validated_draft, guardrail_report = apply_guardrails(raw_draft, alarm, circuit)
+
+        if not raw_evidence:
+            validated_draft.notification_email_body = HUMAN_HANDOFF_EMAIL
+            validated_draft.root_cause_category = "Not determined (no matching SOP)"
+            validated_draft.mitigation_action_taken = "None. Needs a human operator."
 
         return validated_draft, circuit, sop_context, guardrail_report
