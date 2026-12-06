@@ -3,8 +3,9 @@ import os
 from sentence_transformers import CrossEncoder
 
 MODEL_NAME = "cross-encoder/ms-marco-MiniLM-L-6-v2"
-# Default -9 keeps rerank-only eval. Set RETRIEVAL_ABSTAIN_THRESHOLD=0.5 to refuse weak hits.
-ABSTAIN_THRESHOLD = float(os.getenv("RETRIEVAL_ABSTAIN_THRESHOLD", "-9.0"))
+# Refuse retrieval below this reranker logit. -7 comes from the 2026-11-29 sweep (evals/results.md):
+# about 5% of real faults abstain and 89% of non-fault tickets are refused.
+ABSTAIN_THRESHOLD = float(os.getenv("RETRIEVAL_ABSTAIN_THRESHOLD", "-7.0"))
 
 _MODEL = None
 

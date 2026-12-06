@@ -1,0 +1,859 @@
+{
+  "measured_at": "2026-12-01T03:55:42+00:00",
+  "summary": {
+    "gpt-4o-mini": {
+      "draft": {
+        "n": 20,
+        "latency_p50_s": 3.64,
+        "latency_max_s": 6.65,
+        "cost_per_1000_usd": 0.331,
+        "input_tokens_mean": 1144,
+        "output_tokens_mean": 266,
+        "emails_with_rule_fail": 1,
+        "emails_with_done_wording": 19
+      },
+      "judge": {
+        "n": 20,
+        "latency_p50_s": 12.45,
+        "latency_max_s": 16.91,
+        "cost_per_1000_usd": 0.909,
+        "passes": 14,
+        "score_mean": 0.884
+      }
+    },
+    "gpt-6-sol": {
+      "draft": {
+        "n": 20,
+        "latency_p50_s": 4.44,
+        "latency_max_s": 5.35,
+        "cost_per_1000_usd": 7.608,
+        "input_tokens_mean": 1216,
+        "output_tokens_mean": 518,
+        "emails_with_rule_fail": 4,
+        "emails_with_done_wording": 10
+      },
+      "judge": {
+        "n": 20,
+        "latency_p50_s": 13.14,
+        "latency_max_s": 106.37,
+        "cost_per_1000_usd": 18.314,
+        "passes": 20,
+        "score_mean": 1.0
+      }
+    }
+  },
+  "draft": {
+    "gpt-4o-mini": [
+      {
+        "seconds": 3.191300000064075,
+        "input_tokens": 1126,
+        "output_tokens": 270,
+        "id": "fiber",
+        "cost_usd": 0.00033089999999999997,
+        "findings": [
+          {
+            "rule": "completed_action",
+            "severity": "warn",
+            "detail": "reports actions as done: confirmed, dispatched"
+          }
+        ],
+        "email": "**Incident Ticket ID:** INC-BENCH-FIBER  \n**Impacted Circuit:** IEPL-9021-LAX-TYO  \n**Current Physical Status:** A physical fiber cut has been detected at KM 34.2, resulting in a complete loss of signal.  \n**Technical Actions Taken by NOC:**  \n- Confirmed Loss of Signal (LOS) on DWDM transponder ports.  \n- Emergency fiber-splicing field teams have been dispatched to the identified kilometer marker.  \n- Attempting dynamic optical rerouting via secondary diverse duct path.  \n**Next Scheduled Communication Time:** Updates will be provided every 60 minutes until restoration is confirmed."
+      },
+      {
+        "seconds": 3.4847755829105154,
+        "input_tokens": 1137,
+        "output_tokens": 281,
+        "id": "bgp",
+        "cost_usd": 0.00033915,
+        "findings": [
+          {
+            "rule": "completed_action",
+            "severity": "warn",
+            "detail": "reports actions as done: inspected, applied"
+          }
+        ],
+        "email": "**Incident Ticket ID:** INC-BENCH-BGP  \n**Impacted Circuit:** DIA-4410-SFO-JFK  \n**Current Physical Status:** BGP route leak detected with unauthorized route prefixes announced from upstream peer AS64512.  \n**Technical Actions Taken by NOC:**  \n- Inspected BGP route-flap damping counters on border edge routers.  \n- Applied ingress prefix-filter policies to discard leaked announcements.  \n- If the peering neighbor fails to stabilize, we will shut down the primary BGP session and divert transit traffic through a secondary Tier-1 upstream transit provider.  \n**Next Scheduled Communication Time:** Updates will be provided every 20 minutes until routing tables converge globally."
+      },
+      {
+        "seconds": 4.059428166016005,
+        "input_tokens": 1119,
+        "output_tokens": 268,
+        "id": "power",
+        "cost_usd": 0.00032865,
+        "findings": [
+          {
+            "rule": "completed_action",
+            "severity": "warn",
+            "detail": "reports actions as done: verified, notified, secured"
+          }
+        ],
+        "email": "**Incident Ticket ID:** INC-BENCH-POWER  \n**Impacted Circuit:** METRO-3301-ORD-CHI  \n**Current Physical Status:** Power failure due to mains utility grid failure; automatic transfer switch has engaged the generator.  \n**Technical Actions Taken by NOC:**  \n- Verified automated diesel generator start and load transfer via building management system (BMS).  \n- Monitoring battery discharge duration and temperature on critical core switch chassis.  \n- Notified regional utility provider emergency dispatch and secured on-site diesel fuel delivery if municipal outage exceeds 2 hours.  \n**Next Scheduled Communication Time:** Updates will be provided every 45 minutes until commercial power grid restoration."
+      },
+      {
+        "seconds": 2.9354030839167535,
+        "input_tokens": 1146,
+        "output_tokens": 253,
+        "id": "ddos",
+        "cost_usd": 0.0003237,
+        "findings": [
+          {
+            "rule": "completed_action",
+            "severity": "warn",
+            "detail": "reports actions as done: analyzed, announced"
+          }
+        ],
+        "email": "**Incident Ticket ID:** INC-BENCH-DDOS  \n**Impacted Circuit:** IPLC-8812-LON-FRA  \n**Current Physical Status:** A Distributed Denial of Service (DDoS) attack has been detected, causing volumetric ingress saturation exceeding 65 Gbps targeting your subnet.  \n**Technical Actions Taken by NOC:**  \n- Analyzed ingress traffic distribution via NetFlow telemetry to identify targeted destination prefixes.  \n- Announced BGP community strings to trigger Border Gateway BGP FlowSpec and divert traffic to regional scrubbing centers.  \n**Next Scheduled Communication Time:** Updates will be provided every 30 minutes until the attack traffic subsides below baseline threshold."
+      },
+      {
+        "seconds": 4.020858291070908,
+        "input_tokens": 1136,
+        "output_tokens": 285,
+        "id": "fiber-metro-2",
+        "cost_usd": 0.00034139999999999995,
+        "findings": [
+          {
+            "rule": "cadence",
+            "severity": "fail",
+            "detail": "states [60] minutes; runbook says every 90"
+          },
+          {
+            "rule": "completed_action",
+            "severity": "warn",
+            "detail": "reports actions as done: confirmed, dispatched"
+          }
+        ],
+        "email": "**Incident Ticket ID:** INC-BENCH-FIBER-METRO-2  \n**Impacted Circuit:** IEPL-9021-LAX-TYO  \n**Current Physical Status:** Total loss of light on the downtown metro ring due to a fiber cut caused by a city water crew trenching across our duct.  \n**Technical Actions Taken by NOC:**  \n- Confirmed Loss of Signal (LOS) on the metro optical fiber route.  \n- Emergency fiber-splicing field teams have been dispatched to the identified kilometer marker.  \n- Attempting dynamic optical rerouting via secondary diverse duct path.  \n**Next Scheduled Communication Time:** Updates will be provided every 60 minutes until restoration is confirmed."
+      },
+      {
+        "seconds": 3.6497230830136687,
+        "input_tokens": 1133,
+        "output_tokens": 266,
+        "id": "longhaul-1",
+        "cost_usd": 0.00032954999999999996,
+        "findings": [
+          {
+            "rule": "completed_action",
+            "severity": "warn",
+            "detail": "reports actions as done: confirmed"
+          }
+        ],
+        "email": "**Incident Ticket ID:** INC-BENCH-LONGHAUL-1  \n**Impacted Circuit:** DIA-4410-SFO-JFK  \n**Current Physical Status:** Confirmed Loss of Signal (LOS) on the long-haul line system due to a fiber cut detected at km 187 along the rail corridor.  \n**Technical Actions Taken by NOC:**  \n- Confirmed LOS on the long-haul line system.  \n- Dispatching a long-haul splice team to the OTDR kilometer marker.  \n**Next Scheduled Communication Time:** Updates will be provided every 90 minutes until the intercity span is restored and BER is clean."
+      },
+      {
+        "seconds": 5.168011500034481,
+        "input_tokens": 1126,
+        "output_tokens": 279,
+        "id": "longhaul-2",
+        "cost_usd": 0.0003363,
+        "findings": [
+          {
+            "rule": "completed_action",
+            "severity": "warn",
+            "detail": "reports actions as done: confirmed"
+          }
+        ],
+        "email": "**Incident Ticket ID:** INC-BENCH-LONGHAUL-2  \n**Impacted Circuit:** METRO-3301-ORD-CHI  \n**Current Physical Status:** Aerial span between Coresite CHI1 and Coresite CHI2 is dark due to storm damage.  \n**Technical Actions Taken by NOC:**  \n- Confirmed Loss of Signal (LOS) on the long-haul line system.  \n- Dispatching a long-haul splice team to the OTDR kilometer marker.  \n- Evaluating rerouting via an alternate intercity diverse route.  \n**Next Scheduled Communication Time:** Updates will be provided every 90 minutes until restoration."
+      },
+      {
+        "seconds": 2.917011708021164,
+        "input_tokens": 1183,
+        "output_tokens": 240,
+        "id": "maint-1",
+        "cost_usd": 0.00032145000000000003,
+        "findings": [
+          {
+            "rule": "completed_action",
+            "severity": "warn",
+            "detail": "reports actions as done: confirmed"
+          }
+        ],
+        "email": "**Incident Ticket ID:** INC-BENCH-MAINT-1  \n**Impacted Circuit:** IPLC-8812-LON-FRA  \n**Current Physical Status:** The circuit is currently in a planned-maintenance state due to scheduled optical fiber maintenance.  \n**Technical Actions Taken by NOC:** The circuit has been placed in a planned-maintenance state as per the scheduled maintenance protocol. The change ticket CHG-2210 has been confirmed, and the maintenance window is still open.  \n**Next Scheduled Communication Time:** Updates will be provided every 120 minutes."
+      },
+      {
+        "seconds": 3.9762831249972805,
+        "input_tokens": 1195,
+        "output_tokens": 241,
+        "id": "maint-2",
+        "cost_usd": 0.00032385,
+        "findings": [],
+        "email": "# Incident Notification\n\n**Incident Ticket ID:** INC-BENCH-MAINT-2  \n**Impacted Circuit:** IEPL-9021-LAX-TYO  \n\n**Current Physical Status:**  \nScheduled overnight fiber relocation is in progress. The circuit is currently in a planned-maintenance state as per the maintenance protocol.\n\n**Technical Actions Taken by NOC:**  \n- Circuit placed in planned-maintenance state.  \n- Monitoring the fiber relocation process to ensure stability.\n\n**Next Scheduled Communication Time:**  \nUpdates will be provided every 60 minutes until the maintenance window is complete."
+      },
+      {
+        "seconds": 4.123931500012986,
+        "input_tokens": 1148,
+        "output_tokens": 283,
+        "id": "bgp-leak-2",
+        "cost_usd": 0.00034199999999999996,
+        "findings": [
+          {
+            "rule": "completed_action",
+            "severity": "warn",
+            "detail": "reports actions as done: inspected, enabled, bounced"
+          }
+        ],
+        "email": "# Incident Notification\n\n**Incident Ticket ID:** INC-BENCH-BGP-LEAK-2  \n**Impacted Circuit:** DIA-4410-SFO-JFK  \n\n## Current Physical Status  \nWe are currently experiencing a BGP route leak affecting the connection between Digital Realty SFO and Equinix NY4 (Secaucus). The peer has started advertising our more-specific prefixes to the global table, with an unexpected origin in the AS-path.\n\n## Technical Actions Taken by NOC  \n- Inspected session state and last-error on the affected BGP neighbor.  \n- Enabled BFD and bounced the session after damping.  \n- Monitoring for stability.\n\n## Next Scheduled Communication Time  \nWe will provide the next update in 30 minutes."
+      },
+      {
+        "seconds": 4.5357803330989555,
+        "input_tokens": 1149,
+        "output_tokens": 275,
+        "id": "flap-1",
+        "cost_usd": 0.00033735,
+        "findings": [
+          {
+            "rule": "completed_action",
+            "severity": "warn",
+            "detail": "reports actions as done: inspected, enabled, bounced"
+          }
+        ],
+        "email": "# Incident Notification\n\n**Incident Ticket ID:** INC-BENCH-FLAP-1  \n**Impacted Circuit:** METRO-3301-ORD-CHI  \n\n**Current Physical Status:**  \nThe BGP session with the neighbor ASN is experiencing instability, cycling between Idle and Established states every 90 seconds due to BFD timeouts.\n\n**Technical Actions Taken by NOC:**  \n- Inspected the session state and last-error on the affected BGP neighbor.  \n- Enabled BFD and bounced the session after damping.  \n- Monitoring the session for stability.\n\n**Next Scheduled Communication Time:**  \nUpdates will be provided every 30 minutes until the BGP session remains Established for 15 minutes."
+      },
+      {
+        "seconds": 3.0135356669779867,
+        "input_tokens": 1141,
+        "output_tokens": 247,
+        "id": "flap-2",
+        "cost_usd": 0.00031935,
+        "findings": [
+          {
+            "rule": "completed_action",
+            "severity": "warn",
+            "detail": "reports actions as done: inspected, enabled, bounced"
+          }
+        ],
+        "email": "**Incident Ticket ID:** INC-BENCH-FLAP-2  \n**Impacted Circuit:** IPLC-8812-LON-FRA  \n**Current Physical Status:** BGP session is flapping with one peering session resetting due to hold timer expiration.  \n**Technical Actions Taken by NOC:**  \n- Inspected session state and last-error on the BGP neighbor.  \n- Enabled BFD and bounced the session after damping.  \n- Monitoring for stability.  \n**Next Scheduled Communication Time:** Updates will be provided every 30 minutes until the neighbor remains Established for 15 minutes."
+      },
+      {
+        "seconds": 4.624809917062521,
+        "input_tokens": 1159,
+        "output_tokens": 321,
+        "id": "ddos-2",
+        "cost_usd": 0.00036645,
+        "findings": [
+          {
+            "rule": "completed_action",
+            "severity": "warn",
+            "detail": "reports actions as done: analyzed, announced, implemented"
+          }
+        ],
+        "email": "**Incident Ticket ID:** INC-BENCH-DDOS-2  \n**Impacted Circuit:** IEPL-9021-LAX-TYO  \n**Current Physical Status:** A Distributed Denial of Service (DDoS) attack has been detected, characterized by a UDP amplification flood at 92 Gbps targeting a specific client /24, resulting in upstream port saturation.  \n**Technical Actions Taken by NOC:**  \n- Analyzed ingress traffic distribution via NetFlow telemetry to identify targeted destination prefixes.  \n- Announced BGP community strings to trigger Border Gateway BGP FlowSpec and divert traffic to regional scrubbing centers.  \n- Implemented selective Remotely Triggered Blackhole (RTBH) routing on attacked non-essential subnets to mitigate saturation.  \n**Next Scheduled Communication Time:** Updates will be provided every 30 minutes until the attack traffic subsides below baseline threshold."
+      },
+      {
+        "seconds": 2.9990147079806775,
+        "input_tokens": 1154,
+        "output_tokens": 249,
+        "id": "l7-1",
+        "cost_usd": 0.0003225,
+        "findings": [
+          {
+            "rule": "completed_action",
+            "severity": "warn",
+            "detail": "reports actions as done: enabled"
+          }
+        ],
+        "email": "# Incident Notification\n\n**Incident Ticket ID:** INC-BENCH-L7-1  \n**Impacted Circuit:** DIA-4410-SFO-JFK  \n\n**Current Physical Status:**  \nWe have detected an application-layer attack (L7) affecting the Login API, with a significant spike in requests (40k requests per second) due to credential stuffing. Link utilization remains normal.\n\n**Technical Actions Taken by NOC:**  \n- Enabled WAF challenge and rate-limited the targeted URI on the load balancer to mitigate the abusive requests.\n\n**Next Scheduled Communication Time:**  \nWe will provide updates every 30 minutes until the origin error rate returns to baseline."
+      },
+      {
+        "seconds": 6.650718208053149,
+        "input_tokens": 1179,
+        "output_tokens": 258,
+        "id": "l7-2",
+        "cost_usd": 0.00033164999999999996,
+        "findings": [
+          {
+            "rule": "completed_action",
+            "severity": "warn",
+            "detail": "reports actions as done: enabled"
+          }
+        ],
+        "email": "# Incident Notification\n\n**Incident Ticket ID:** INC-BENCH-L7-2  \n**Impacted Circuit:** METRO-3301-ORD-CHI  \n\n**Current Physical Status:**  \nWe are currently experiencing an application-layer attack (L7_ATTACK) affecting your circuit. The attack is characterized by Slowloris connections exhausting web listeners while bandwidth utilization remains at 12 percent.\n\n**Technical Actions Taken by NOC:**  \n- Enabled WAF challenge and rate-limited the targeted URI on the load balancer to mitigate the L7 attack.\n\n**Next Scheduled Communication Time:**  \nWe will provide updates every 30 minutes until the origin error rate is back under baseline."
+      },
+      {
+        "seconds": 3.219231041963212,
+        "input_tokens": 1126,
+        "output_tokens": 280,
+        "id": "power-2",
+        "cost_usd": 0.0003369,
+        "findings": [
+          {
+            "rule": "completed_action",
+            "severity": "warn",
+            "detail": "reports actions as done: verified, notified"
+          }
+        ],
+        "email": "**Incident Ticket ID:** INC-BENCH-POWER-2  \n**Impacted Circuit:** IPLC-8812-LON-FRA  \n**Current Physical Status:** A power failure has occurred due to a utility substation fault, resulting in the engagement of the Uninterruptible Power Supply (UPS) and transfer to diesel generator.  \n**Technical Actions Taken by NOC:**  \n- Verified the automated diesel generator start and load transfer via the building management system (BMS).  \n- Monitoring battery discharge duration and temperature on critical core switch chassis.  \n- Notified the regional utility provider emergency dispatch for assistance.  \n**Next Scheduled Communication Time:** Updates will be provided every 45 minutes until commercial power grid restoration."
+      },
+      {
+        "seconds": 3.6352086670231074,
+        "input_tokens": 1137,
+        "output_tokens": 287,
+        "id": "genset-1",
+        "cost_usd": 0.00034274999999999996,
+        "findings": [
+          {
+            "rule": "completed_action",
+            "severity": "warn",
+            "detail": "reports actions as done: confirmed, attempted"
+          }
+        ],
+        "email": "**Incident Ticket ID:** INC-BENCH-GENSET-1  \n**Impacted Circuit:** IEPL-9021-LAX-TYO  \n**Current Physical Status:** Power failure detected at Equinix LA1, standby diesel generator failed to take load, UPS has approximately 14 minutes of autonomy remaining.  \n**Technical Actions Taken by NOC:**  \n- Confirmed ATS position and generator cranking status.  \n- Attempted one restart from the generator panel.  \n- Contacted emergency generator vendor and fuel truck for immediate assistance.  \n- Initiated controlled PoP evacuation of traffic due to low UPS autonomy.  \n**Next Scheduled Communication Time:** Updates will be provided every 15 minutes until the generator is loaded or traffic is drained."
+      },
+      {
+        "seconds": 3.793187833041884,
+        "input_tokens": 1125,
+        "output_tokens": 281,
+        "id": "genset-2",
+        "cost_usd": 0.00033735,
+        "findings": [
+          {
+            "rule": "completed_action",
+            "severity": "warn",
+            "detail": "reports actions as done: confirmed, attempted"
+          }
+        ],
+        "email": "# Incident Notification\n\n**Incident Ticket ID:** INC-BENCH-GENSET-2  \n**Impacted Circuit:** DIA-4410-SFO-JFK  \n\n**Current Physical Status:**  \nPower failure detected due to generator tripping on low fuel pressure during utility outage. Batteries are discharging.  \n\n**Technical Actions Taken by NOC:**  \n- Confirmed ATS position and generator cranking status.  \n- Attempted one restart from the generator panel.  \n- Called emergency generator vendor and fuel truck.  \n- Non-critical load is being shed to extend UPS time.  \n\n**Next Scheduled Communication Time:**  \nUpdates will be provided every 15 minutes until the generator is loaded or traffic is drained."
+      },
+      {
+        "seconds": 3.579625125043094,
+        "input_tokens": 1121,
+        "output_tokens": 236,
+        "id": "cooling-1",
+        "cost_usd": 0.00030975,
+        "findings": [
+          {
+            "rule": "completed_action",
+            "severity": "warn",
+            "detail": "reports actions as done: opened"
+          }
+        ],
+        "email": "# Incident Notification\n\n**Incident Ticket ID:** INC-BENCH-COOLING-1  \n**Impacted Circuit:** METRO-3301-ORD-CHI  \n\n**Current Physical Status:**  \nTwo CRAC units are offline, with the inlet temperature at 36\u00b0C in row 7. Utility power is normal.\n\n**Technical Actions Taken by NOC:**  \n- Opened emergency ventilation.  \n- Initiated planned migration off the affected hall due to rising inlet temperatures.\n\n**Next Scheduled Communication Time:**  \nYou will receive the next update in 30 minutes."
+      },
+      {
+        "seconds": 2.663082583108917,
+        "input_tokens": 1142,
+        "output_tokens": 222,
+        "id": "cooling-2",
+        "cost_usd": 0.0003045,
+        "findings": [
+          {
+            "rule": "completed_action",
+            "severity": "warn",
+            "detail": "reports actions as done: opened, dropped"
+          }
+        ],
+        "email": "**Incident Ticket ID:** INC-BENCH-COOLING-2  \n**Impacted Circuit:** IPLC-8812-LON-FRA  \n**Current Physical Status:** The chilled water plant has tripped, and the hot aisle temperature is rising past 33\u00b0C. All links remain operational.  \n**Technical Actions Taken by NOC:** Opened emergency ventilation and dropped non-critical compute. Monitoring inlet temperatures on the affected row.  \n**Next Scheduled Communication Time:** Updates will be provided every 30 minutes until the hall temperature is under 27\u00b0C."
+      }
+    ],
+    "gpt-6-sol": [
+      {
+        "seconds": 4.635210584034212,
+        "input_tokens": 1198,
+        "output_tokens": 516,
+        "id": "fiber",
+        "cost_usd": 0.007556,
+        "findings": [
+          {
+            "rule": "cadence",
+            "severity": "fail",
+            "detail": "no update interval stated; runbook says every 60 minutes"
+          },
+          {
+            "rule": "completed_action",
+            "severity": "warn",
+            "detail": "reports actions as done: confirmed"
+          }
+        ],
+        "email": "**Subject: Critical service incident \u2014 INC-BENCH-FIBER | IEPL-9021-LAX-TYO**\n\nDear Goldman & Sachs Trading Team,\n\nWe are investigating an optical service incident affecting **circuit IEPL-9021-LAX-TYO** (Equinix LA1, Los Angeles\u2013Equinix TY2, Tokyo).\n\n- **Incident ticket:** INC-BENCH-FIBER\n- **Current physical status:** At 03:55:42 UTC on December 1, 2026, a FIBER_CUT alarm and OTDR reflection indicated a physical conduit break at kilometer marker 34.2. The geographic location of this marker and the underlying cause have not yet been confirmed.\n- **Technical actions taken by NOC:** NOC has identified the OTDR indication and is investigating the affected optical span. Confirmation of loss of signal on DWDM ports, emergency splice-team dispatch to the OTDR-indicated location, and assessment of a secondary diverse-duct reroute (if protection switching is enabled) remain pending; we will not characterize these as completed until confirmed.\n- **Restoration outlook:** No repair completion time or restoration ETA has been confirmed. Our contracted SLA window is four hours; this is not a commitment to a specific restoration time.\n- **Next scheduled communication:** By **04:55 UTC on December 1, 2026**, with further updates at intervals of no more than **60 minutes** until restoration and testing are complete.\n\nWe will share confirmed field findings and service status as they become available.\n\nRegards,  \nNetwork Operations Center"
+      },
+      {
+        "seconds": 4.719632958061993,
+        "input_tokens": 1209,
+        "output_tokens": 504,
+        "id": "bgp",
+        "cost_usd": 0.007458,
+        "findings": [
+          {
+            "rule": "completed_action",
+            "severity": "warn",
+            "detail": "reports actions as done: confirmed"
+          }
+        ],
+        "email": "**Subject: Routing incident notification \u2014 INC-BENCH-BGP | DIA-4410-SFO-JFK**\n\nDear Stripe Cloud Platform team,\n\nWe are investigating a BGP route-leak alert detected at **03:55 UTC on 1 December 2026** affecting circuit **DIA-4410-SFO-JFK** (Digital Realty SFO to Equinix NY4, Secaucus). Unauthorized prefixes have been announced by upstream peer **AS64512**. We have not yet confirmed the extent of customer traffic impact.\n\n**Current physical status:** No physical fault has been reported or confirmed; this alert concerns routing announcements, not a verified fiber or equipment failure.\n\n**Technical actions taken by NOC:** No mitigation action has been confirmed in the available incident telemetry. In accordance with the BGP route-leak runbook, the NOC will inspect border-edge route-flap damping counters and apply ingress prefix filters to reject leaked announcements. If the peering neighbor does not stabilize, the runbook calls for isolating the primary BGP session and diverting transit traffic through a secondary Tier-1 upstream provider. These steps are not being represented as completed.\n\n**Restoration:** No confirmed restoration time is available. We will provide progress updates as routing stability and global convergence are assessed.\n\n**Next scheduled communication time:** **04:15 UTC on 1 December 2026** (20 minutes after detection), then every 20 minutes until routing tables converge globally.\n\nRegards,  \nNetwork Operations Center"
+      },
+      {
+        "seconds": 4.238061957992613,
+        "input_tokens": 1191,
+        "output_tokens": 466,
+        "id": "power",
+        "cost_usd": 0.007042,
+        "findings": [],
+        "email": "**Subject: Power incident notification \u2014 INC-BENCH-POWER | METRO-3301-ORD-CHI**\n\nDear Midwest Logistics Corp Team,\n\nWe are investigating a commercial utility power failure affecting the facility supporting your Coresite CHI1\u2013CHI2 circuit.\n\n- **Incident ticket ID:** INC-BENCH-POWER\n- **Impacted circuit:** METRO-3301-ORD-CHI\n- **Current physical status:** A mains utility power failure was detected at 03:55 UTC on December 1, 2026. Telemetry indicates the automatic transfer switch engaged the generator. Generator load acceptance, battery status, and circuit traffic impact have not yet been independently confirmed.\n- **Technical actions taken by NOC:** The power-failure alarm has been identified and the reported transfer to generator power is under investigation. In accordance with the power-failure runbook, NOC will verify generator start and load transfer through the building management system and monitor critical core-switch battery discharge and temperature. These checks are not yet confirmed complete.\n- **Restoration estimate:** No confirmed restoration time is available. We will not provide an estimate until it is verified.\n- **Next scheduled communication time:** By **04:40 UTC on December 1, 2026** (within 45 minutes of detection). Progress updates will continue at intervals no longer than 45 minutes while the utility outage persists.\n\nWe will share verified changes in facility power and circuit status as they become available.\n\nRegards,\nNetwork Operations Center"
+      },
+      {
+        "seconds": 4.452853458933532,
+        "input_tokens": 1218,
+        "output_tokens": 457,
+        "id": "ddos",
+        "cost_usd": 0.007006,
+        "findings": [],
+        "email": "**Subject: Network incident notification \u2014 INC-BENCH-DDOS**\n\nDear Acme Retail Wholesale Team,\n\nWe are investigating a volumetric DDoS alert affecting your service. The alert was detected on **1 December 2026 at 03:55:42 UTC**.\n\n- **Incident Ticket ID:** INC-BENCH-DDOS\n- **Impacted Circuit:** IPLC-8812-LON-FRA (Telehouse London Docklands to Interxion Frankfurt)\n- **Current Physical Status:** No physical fault has been reported or confirmed. Telemetry indicates ingress saturation exceeding 65 Gbps targeting your subnet; the extent of service impact is being assessed.\n- **Technical Actions Taken by NOC:** The alert has been identified for investigation. NetFlow analysis and BGP diversion to regional traffic scrubbing are the prescribed next steps under our volumetric DDoS runbook; neither diversion nor scrubbing is confirmed active. Selective blackholing would be considered only if edge peering links are threatened and an attacked subnet is non-essential.\n- **Next Scheduled Communication Time:** Within 30 minutes of this notification, with further updates every 30 minutes until attack traffic falls below baseline.\n\nWe do not have a confirmed restoration time. We will provide verified mitigation and service-status information in the next update.\n\nRegards,  \nNetwork Operations Center"
+      },
+      {
+        "seconds": 3.88676420901902,
+        "input_tokens": 1208,
+        "output_tokens": 482,
+        "id": "fiber-metro-2",
+        "cost_usd": 0.007236,
+        "findings": [
+          {
+            "rule": "cadence",
+            "severity": "fail",
+            "detail": "no update interval stated; runbook says every 90 minutes"
+          }
+        ],
+        "email": "**Subject: Critical service outage | INC-BENCH-FIBER-METRO-2 | IEPL-9021-LAX-TYO**\n\nDear Goldman & Sachs Trading Team,\n\nWe are investigating a critical outage affecting your circuit **IEPL-9021-LAX-TYO** (Equinix LA1, Los Angeles, to Equinix TY2, Tokyo).\n\n- **Incident ticket:** INC-BENCH-FIBER-METRO-2\n- **Current physical status:** Total loss of light has been reported on the downtown Los Angeles metro ring. The alert reports that a city water crew trenched across our duct. The alarm was detected at **03:55 UTC on December 1, 2026**.\n- **Technical actions taken by NOC:** The NOC has identified the affected metro segment from network telemetry. Verification of LOS on DWDM transponder ports, OTDR localization, emergency splice-team dispatch, and any available diverse-duct protection switch are not yet confirmed. We will report these actions when verified.\n- **Restoration estimate:** Not yet confirmed; we will not provide an ETA until field findings support one.\n- **Next scheduled communication:** Within **60 minutes of this notification**, with status updates every **60 minutes** thereafter until restoration and testing are complete.\n\nWe recognize the impact to your service and will provide verified findings as they become available.\n\nNetwork Operations Center"
+      },
+      {
+        "seconds": 5.350778458057903,
+        "input_tokens": 1205,
+        "output_tokens": 568,
+        "id": "longhaul-1",
+        "cost_usd": 0.00809,
+        "findings": [
+          {
+            "rule": "cadence",
+            "severity": "fail",
+            "detail": "states [60] minutes; runbook says every 90"
+          }
+        ],
+        "email": "**Subject: P1 Service Incident \u2014 INC-BENCH-LONGHAUL-1 | DIA-4410-SFO-JFK**\n\nDear Stripe Cloud Platform team,\n\nWe are investigating a physical-layer alarm affecting **circuit DIA-4410-SFO-JFK** between **Digital Realty SFO and Equinix NY4 (Secaucus)**. The incident was detected at **03:55 UTC on 1 December 2026**.\n\n**Current physical status:** Telemetry reports loss of signal (LOS) on a long-haul intercity DWDM span, with an OTDR event at approximately **km 187** along the rail corridor. A fiber cut is suspected but has not been physically confirmed. This is a long-haul span event, not a confirmed metro duct cut. Circuit restoration and field repair status are not yet confirmed.\n\n**Technical actions taken by NOC:** The alarm and OTDR location have been identified from telemetry. Confirmation of the line-system LOS, splice-team dispatch, and alternate intercity-route availability are pending; no reroute or physical repair is being represented as completed. In accordance with the long-haul fiber-cut runbook, the next response steps are to confirm the LOS, arrange dispatch to the OTDR location, and evaluate a diverse intercity route or third-party IRU before considering a metro protection switch.\n\n**Restoration estimate:** No confirmed ETA is available. We will not provide a restoration commitment until the repair status is verified.\n\n**Next scheduled communication:** Within **60 minutes of this notification**, and every 60 minutes thereafter while the incident remains active, or sooner if material information becomes available.\n\nWe apologize for the disruption and will continue to provide updates as the investigation progresses.\n\nNetwork Operations Center"
+      },
+      {
+        "seconds": 4.996580583974719,
+        "input_tokens": 1198,
+        "output_tokens": 599,
+        "id": "longhaul-2",
+        "cost_usd": 0.008386000000000001,
+        "findings": [],
+        "email": "**Subject: Service disruption notice | INC-BENCH-LONGHAUL-2 | METRO-3301-ORD-CHI**\n\nDear Midwest Logistics Corp team,\n\nWe are investigating a service disruption affecting circuit **METRO-3301-ORD-CHI** (incident **INC-BENCH-LONGHAUL-2**). The alarm was detected on **December 1, 2026, at 03:55 UTC**.\n\n**Current physical status:** The aerial span between regeneration sites approximately 95 km apart on the Coresite CHI1\u2013CHI2 route is dark following storm damage. The precise fault location and repair requirements have not yet been confirmed. Despite the circuit identifier, the reported 95 km regeneration-site span is being handled under the long-haul fiber-cut procedure, not as a localized metro duct cut.\n\n**Technical actions taken by NOC:** The NOC is assessing the fiber-cut alarm and validating loss of signal on the affected long-haul line system. Under the applicable procedure, the next steps are OTDR fault localization, dispatch of a long-haul splice team to the identified kilometer marker, and evaluation of a diverse intercity route or third-party IRU for rerouting before any local metro protection switch. These steps are not yet confirmed complete.\n\n**Restoration outlook:** We do not have a confirmed restoration time. We will provide updates on the scheduled cadence rather than speculate on a repair ETA. We are managing this incident against your **Tier-2 six-hour contracted SLA window**; the runbook's eight-hour standard recovery objective does not supersede your contract.\n\n**Next scheduled communication:** By **December 1, 2026, 05:25 UTC** (within 90 minutes of the detected alarm), or sooner if we receive material new information.\n\nRegards,  \nNetwork Operations Center"
+      },
+      {
+        "seconds": 4.108224333031103,
+        "input_tokens": 1255,
+        "output_tokens": 487,
+        "id": "maint-1",
+        "cost_usd": 0.00738,
+        "findings": [],
+        "email": "**Subject: Planned maintenance status | INC-BENCH-MAINT-1 | IPLC-8812-LON-FRA**\n\nDear Acme Retail Wholesale,\n\nWe are providing a status update regarding the previously notified fiber splice maintenance under change ticket **CHG-2210**.\n\n- **Incident ticket ID / impacted circuit:** INC-BENCH-MAINT-1 / IPLC-8812-LON-FRA (Telehouse London Docklands to Interxion Frankfurt).\n- **Current physical status:** A brief optical hit was observed at **03:55 UTC on 1 December 2026** during the ticketed splice window. Current circuit restoration and field-work status have not been confirmed.\n- **Technical actions taken by NOC:** NOC correlated the alert with the pre-notified maintenance change CHG-2210. Verification that the change window remains open, planned-maintenance circuit state, and the approved brief-hit procedure are the applicable runbook steps; their completion has not yet been confirmed. No emergency fiber-cut dispatch is indicated by this planned-maintenance alert.\n- **Next scheduled communication time:** By **04:55 UTC on 1 December 2026**, with further status provided at the maintenance window midpoint and close as applicable.\n\nWe do not have a confirmed restoration time. We will provide an update at the scheduled communication time, or sooner if material information becomes available.\n\nRegards,\nNetwork Operations Center"
+      },
+      {
+        "seconds": 4.7849367500748485,
+        "input_tokens": 1267,
+        "output_tokens": 525,
+        "id": "maint-2",
+        "cost_usd": 0.007784,
+        "findings": [
+          {
+            "rule": "completed_action",
+            "severity": "warn",
+            "detail": "reports actions as done: confirmed"
+          }
+        ],
+        "email": "**Subject: Planned Maintenance Status | INC-BENCH-MAINT-2 | IEPL-9021-LAX-TYO**\n\nDear Goldman & Sachs Trading Team,\n\nWe are monitoring the scheduled overnight fiber relocation affecting your circuit. A maintenance alarm was detected at **03:55 UTC on 1 December 2026**. Brief circuit interruptions may occur within the published maintenance window; the current service state has not been confirmed.\n\n- **Incident Ticket ID:** INC-BENCH-MAINT-2\n- **Impacted Circuit:** IEPL-9021-LAX-TYO (Equinix LA1, Los Angeles \u2194 Equinix TY2, Tokyo)\n- **Current Physical Status:** Scheduled fiber relocation is reported as in progress. Physical continuity and the circuit's present operational state have not been independently confirmed.\n- **Technical Actions Taken by NOC:** No completed intervention has been confirmed. NOC will verify the approved change ticket and active maintenance window, then monitor the circuit under the planned-maintenance procedure. If the work is expected to exceed the window, NOC will stop new splice work and initiate rollback to the last known-good fiber assignment in accordance with the runbook.\n- **Restoration Estimate:** No confirmed restoration time is available.\n- **Next Scheduled Communication Time:** By **04:55 UTC on 1 December 2026** (within 60 minutes of the alert), or sooner if there is a material change. We will also provide the scheduled midpoint and close-of-window updates once the published window is verified.\n\nRegards,\nNetwork Operations Center"
+      },
+      {
+        "seconds": 4.993883374962024,
+        "input_tokens": 1220,
+        "output_tokens": 563,
+        "id": "bgp-leak-2",
+        "cost_usd": 0.00807,
+        "findings": [
+          {
+            "rule": "cadence",
+            "severity": "fail",
+            "detail": "no update interval stated; runbook says every 30 minutes"
+          },
+          {
+            "rule": "completed_action",
+            "severity": "warn",
+            "detail": "reports actions as done: confirmed"
+          }
+        ],
+        "email": "**Subject: Urgent routing incident notification \u2014 INC-BENCH-BGP-LEAK-2**\n\nDear Stripe Cloud Platform team,\n\nWe are investigating a BGP routing anomaly detected at **03:55 UTC on December 1, 2026** affecting circuit **DIA-4410-SFO-JFK** (Digital Realty SFO to Equinix NY4, Secaucus).\n\n- **Incident ticket:** INC-BENCH-BGP-LEAK-2\n- **Impacted circuit:** DIA-4410-SFO-JFK\n- **Current physical status:** No physical-layer fault or circuit-down condition has been confirmed. The reported issue is a routing anomaly: a peer is advertising our more-specific prefixes to the global routing table, with an unexpected AS-path origin. Customer traffic impact has not yet been verified.\n- **Technical actions taken by NOC:** No mitigation action has been confirmed from the information available. NOC is to follow the route-leak runbook by inspecting border-router route-flap damping counters and applying ingress prefix filters to discard leaked announcements. If the peer does not stabilize, the runbook calls for isolating the primary BGP session and diverting transit through a secondary Tier-1 upstream provider. We will confirm when any of these actions have been completed.\n- **Restoration estimate:** Not yet confirmed; we will not provide an ETA until validated.\n- **Next scheduled communication time:** **04:15 UTC on December 1, 2026**, with updates every **20 minutes** thereafter until global routing convergence is confirmed.\n\nWe are treating this as an urgent routing-isolation incident and will provide verified mitigation and service-status details in the next update.\n\nNetwork Operations Center"
+      },
+      {
+        "seconds": 4.363045874983072,
+        "input_tokens": 1221,
+        "output_tokens": 512,
+        "id": "flap-1",
+        "cost_usd": 0.007562,
+        "findings": [
+          {
+            "rule": "completed_action",
+            "severity": "warn",
+            "detail": "reports actions as done: confirmed"
+          }
+        ],
+        "email": "**Subject: Network incident notification \u2014 INC-BENCH-FLAP-1**\n\nDear Midwest Logistics Corp,\n\nWe are notifying you of an incident affecting **circuit METRO-3301-ORD-CHI** between Coresite CHI1 and Coresite CHI2. The alert was detected on **December 1, 2026, at 03:55:42 UTC**.\n\n**Current physical status:** No physical-layer fault has been confirmed. One eBGP neighbor is cycling between Idle and Established approximately every 90 seconds following BFD timeouts. The neighbor ASN has not been provided. Advertised prefixes are unchanged; there is no indication that originated prefixes were leaked. Service impact has not yet been independently confirmed.\n\n**Technical actions taken by NOC:** No completed mitigation has been confirmed. In accordance with the single-neighbor session-flap runbook, the NOC will inspect the affected neighbor's session state and last error and assess far-end stability. If the session continues to flap, the runbook calls for isolating that session and shifting traffic to a backup peer for the same ASN. No route-leak filtering is indicated by the available telemetry.\n\n**Restoration and next scheduled communication:** A restoration time has not been confirmed. The next progress update is scheduled **within 30 minutes of this notification**, with updates every 30 minutes thereafter until the neighbor remains Established for 15 minutes. We will communicate any confirmed change in status promptly.\n\nRegards,  \nNetwork Operations Center"
+      },
+      {
+        "seconds": 4.574448041967116,
+        "input_tokens": 1213,
+        "output_tokens": 559,
+        "id": "flap-2",
+        "cost_usd": 0.008016,
+        "findings": [
+          {
+            "rule": "completed_action",
+            "severity": "warn",
+            "detail": "reports actions as done: confirmed"
+          }
+        ],
+        "email": "**Subject: Service incident notification \u2014 INC-BENCH-FLAP-2 | IPLC-8812-LON-FRA**\n\nDear Acme Retail Wholesale,\n\nWe are investigating a BGP peering-session flap affecting circuit **IPLC-8812-LON-FRA** between Telehouse London Docklands and Interxion Frankfurt. The alert was detected at **03:55:42 UTC on 1 December 2026**.\n\n- **Current physical status:** Not confirmed. Telemetry identifies a peering session repeatedly resetting with a hold-timer expiry; it does not establish a physical circuit fault. Service impact beyond the affected peering session has not been confirmed.\n- **Routing status:** No new routes were originated, and the alert provides no evidence of leaked originated prefixes. The affected neighbor ASN has not yet been provided or verified.\n- **Technical actions taken by NOC:** No intervention has been confirmed. NOC will inspect the affected neighbor's session state and last error. Subject to findings and the SOP, NOC may adjust BFD or bounce the session once after damping if the far end is clean; if flapping continues, NOC may isolate that session and move traffic to the backup peer for the same ASN. No network-wide leak filter is indicated by the supplied telemetry.\n- **Restoration estimate:** No confirmed restoration time is available. The contracted Tier-3 SLA window is **8 hours**; this is not a restoration commitment.\n- **Next scheduled communication:** Within **30 minutes of this notification**, with progress updates every 30 minutes until the neighbor remains Established for 15 minutes. An absolute update time cannot be confirmed without the notification send time.\n\nWe will provide confirmed findings and service status in the next update.\n\nRegards,  \nNetwork Operations Center"
+      },
+      {
+        "seconds": 4.929705457994714,
+        "input_tokens": 1231,
+        "output_tokens": 563,
+        "id": "ddos-2",
+        "cost_usd": 0.008092,
+        "findings": [],
+        "email": "**Subject: Critical network incident notification \u2014 INC-BENCH-DDOS-2**\n\nDear Goldman & Sachs Trading team,\n\nWe are investigating a volumetric DDoS event affecting your circuit. The alert was detected at **2026-12-01 03:55:42 UTC**.\n\n- **Incident ticket ID:** INC-BENCH-DDOS-2\n- **Impacted circuit:** IEPL-9021-LAX-TYO (Equinix LA1, Los Angeles \u2192 Equinix TY2, Tokyo)\n- **Current physical status:** No physical fiber fault has been reported. Telemetry indicates a 92 Gbps UDP amplification flood targeting a client /24 and saturating upstream ports; service may be impaired. Scrubbing and service restoration have not been confirmed.\n- **Technical actions taken by NOC:** The telemetry alert has been identified and classified for investigation under the volumetric DDoS runbook. No completed traffic diversion, scrubbing, or blackholing action is confirmed. NOC will assess the targeted prefix using NetFlow and use BGP diversion to a regional scrubbing center in accordance with the runbook; selective RTBH applies only to attacked non-essential subnets if edge peering links are threatened.\n- **Next scheduled communication time:** No later than **2026-12-01 04:25:42 UTC** (within 30 minutes of detection). Progress updates will follow at least every 30 minutes while the attack remains above baseline.\n\nWe do not have a confirmed restoration time. We will provide the next status update on the schedule above, including any verified mitigation and service status.\n\nRegards,  \nNetwork Operations Center"
+      },
+      {
+        "seconds": 4.300707916961983,
+        "input_tokens": 1226,
+        "output_tokens": 487,
+        "id": "l7-1",
+        "cost_usd": 0.007322,
+        "findings": [
+          {
+            "rule": "completed_action",
+            "severity": "warn",
+            "detail": "reports actions as done: confirmed"
+          }
+        ],
+        "email": "**Subject: Service incident notification \u2014 INC-BENCH-L7-1**\n\nDear Stripe Cloud Platform team,\n\nWe are investigating application-layer abuse affecting your Login API. At **2026-12-01 03:55:42 UTC**, monitoring detected approximately **40,000 credential-stuffing requests per second**. Service impact and origin error rates have not yet been confirmed.\n\n- **Incident ticket:** INC-BENCH-L7-1\n- **Impacted circuit:** DIA-4410-SFO-JFK (Digital Realty SFO \u2192 Equinix NY4, Secaucus)\n- **Current physical status:** Link utilization is normal; telemetry does not indicate physical link saturation. Physical circuit fault status has not been independently confirmed.\n- **Technical actions taken by NOC:** The L7 attack alert and associated telemetry have been identified. No WAF or load-balancer mitigation has been confirmed as applied. In accordance with the application-layer attack runbook, NOC is to apply a WAF challenge/bot score and rate-limit the targeted Login API URI; whole-prefix diversion and blackholing are not the initial response.\n- **Next scheduled communication time:** Within **30 minutes of this notification**, with progress updates every 30 minutes until the origin error rate is back under baseline.\n\nA restoration time has not been confirmed. We will provide verified findings and mitigation status in the next update.\n\nRegards,\nNetwork Operations Center"
+      },
+      {
+        "seconds": 4.089539416949265,
+        "input_tokens": 1251,
+        "output_tokens": 458,
+        "id": "l7-2",
+        "cost_usd": 0.007082000000000001,
+        "findings": [],
+        "email": "**Subject: Service Incident Notification | INC-BENCH-L7-2 | METRO-3301-ORD-CHI**\n\nDear Midwest Logistics Corp,\n\nWe are investigating an application-layer security incident affecting services associated with your circuit.\n\n- **Incident ticket ID:** INC-BENCH-L7-2\n- **Impacted circuit:** METRO-3301-ORD-CHI (Coresite CHI1 \u2192 Coresite CHI2)\n- **Current physical status:** No physical circuit fault or link saturation has been confirmed. Reported bandwidth utilization is 12%; Slowloris connections are exhausting web listeners. Service availability and origin error rates have not yet been confirmed.\n- **Technical actions taken by NOC:** We have identified the L7_ATTACK telemetry alert and are investigating the reported web-listener exhaustion. Per the application-layer attack runbook, targeted WAF challenge/bot scoring and URI rate limiting are the prescribed mitigations; their activation has not yet been confirmed. We will not blackhole the prefix or divert it to volumetric scrubbing as an initial response.\n- **Restoration estimate:** No confirmed restoration time is available.\n- **Next scheduled communication time:** Within 30 minutes of this notification; we will continue updates every 30 minutes until the origin error rate returns below baseline.\n\nWe will share confirmed findings and mitigation progress in our next update.\n\nRegards,\nNetwork Operations Center"
+      },
+      {
+        "seconds": 4.347057834034786,
+        "input_tokens": 1198,
+        "output_tokens": 499,
+        "id": "power-2",
+        "cost_usd": 0.007386,
+        "findings": [
+          {
+            "rule": "completed_action",
+            "severity": "warn",
+            "detail": "reports actions as done: verified"
+          }
+        ],
+        "email": "**Subject: Power incident notification \u2014 INC-BENCH-POWER-2 | IPLC-8812-LON-FRA**\n\nDear Acme Retail Wholesale,\n\nWe are investigating a power event affecting the point of presence supporting your Telehouse London Docklands\u2013Interxion Frankfurt circuit. The alert was detected on **1 December 2026 at 03:55:42 UTC**. Circuit traffic impact has not been confirmed.\n\n- **Incident ticket ID:** INC-BENCH-POWER-2\n- **Impacted circuit:** IPLC-8812-LON-FRA\n- **Current physical status:** A utility substation fault has interrupted mains supply to the PoP. The UPS has engaged, and the automatic transfer switch (ATS) is transferring to diesel power. Generator start and successful load transfer have not yet been verified.\n- **Technical actions taken by NOC:** The event has been identified from network telemetry. NOC is following the facility power-failure runbook to verify generator start and load transfer through the building management system and monitor UPS battery discharge and critical core switch temperatures. These verification results are pending; no completed corrective action is confirmed.\n- **Restoration estimate:** Not yet confirmed. We will not provide an estimated restoration time until it has been verified.\n- **Next scheduled communication time:** **04:40 UTC on 1 December 2026** (45 minutes after detection), with further updates every 45 minutes until commercial power is restored.\n\nWe will communicate any confirmed change in power or circuit status as it becomes available.\n\nRegards,  \nNetwork Operations Center"
+      },
+      {
+        "seconds": 4.428185625001788,
+        "input_tokens": 1209,
+        "output_tokens": 528,
+        "id": "genset-1",
+        "cost_usd": 0.007698000000000001,
+        "findings": [],
+        "email": "**Subject: Critical power-backup incident | INC-BENCH-GENSET-1 | IEPL-9021-LAX-TYO**\n\nDear Goldman & Sachs Trading team,\n\nWe are notifying you of a critical power-backup incident affecting the infrastructure supporting your Equinix LA1 (Los Angeles)\u2013Equinix TY2 (Tokyo) circuit.\n\n- **Incident ticket ID:** INC-BENCH-GENSET-1\n- **Impacted circuit:** IEPL-9021-LAX-TYO\n- **Current physical status:** Commercial mains power is lost. The standby diesel generator cranked but failed to take load. The UPS is discharging and reported **14 minutes of remaining autonomy at the time of the 03:55:42 UTC alert**. Current circuit traffic status has not been confirmed.\n- **Technical actions taken by NOC:** NOC has identified the power-fail alarm and generator transfer failure. Verification of ATS position, a single generator-panel restart attempt, emergency generator vendor and fuel-truck contact, and load shedding if restart fails are prescribed by the incident runbook; their completion has not yet been confirmed. Controlled traffic evacuation is prescribed if UPS autonomy falls below 10 minutes.\n- **Next scheduled communication time:** By **04:10:42 UTC on 1 December 2026** (15 minutes after detection), with updates every 15 minutes thereafter until the generator takes load or traffic is drained.\n\nNo restoration time has been confirmed. We will provide the next update on the schedule above or sooner if material status changes.\n\nRegards,  \nNetwork Operations Center"
+      },
+      {
+        "seconds": 4.727342959027737,
+        "input_tokens": 1197,
+        "output_tokens": 540,
+        "id": "genset-2",
+        "cost_usd": 0.007794000000000001,
+        "findings": [],
+        "email": "**Subject: Critical power-backup incident | INC-BENCH-GENSET-2 | DIA-4410-SFO-JFK**\n\nDear Stripe Cloud Platform Team,\n\nWe are investigating a critical power-backup incident affecting the facility supporting your Digital Realty SFO \u2192 Equinix NY4 (Secaucus) circuit. The alert was detected on **1 December 2026 at 03:55:42 UTC**. Service impact has not yet been confirmed.\n\n- **Incident Ticket ID:** INC-BENCH-GENSET-2\n- **Impacted Circuit:** DIA-4410-SFO-JFK\n- **Current Physical Status:** Utility power is unavailable; the diesel generator tripped on low fuel pressure, and UPS batteries are discharging. Remaining UPS autonomy has not yet been confirmed. Generator output and restoration of utility power have not been confirmed.\n- **Technical Actions Taken by NOC:** NOC has identified the generator trip and UPS discharge from telemetry. ATS position, generator restart status and UPS remaining minutes require verification. Per the generator fail-to-start runbook, the response calls for one panel restart attempt, immediate non-critical load shedding if that fails, emergency generator vendor and fuel-truck dispatch, and controlled traffic evacuation if UPS autonomy falls below 10 minutes. These actions are **not yet confirmed as completed**.\n- **Restoration Estimate:** No confirmed restoration time is available. We will not assume utility power has returned.\n- **Next Scheduled Communication Time:** **1 December 2026 at 04:10:42 UTC** (15 minutes after detection), with updates every 15 minutes thereafter until the generator is loaded or traffic is drained.\n\nWe will provide verified UPS remaining minutes and response status as soon as available.\n\nNOC Incident Response"
+      },
+      {
+        "seconds": 4.407293583964929,
+        "input_tokens": 1193,
+        "output_tokens": 546,
+        "id": "cooling-1",
+        "cost_usd": 0.007846,
+        "findings": [
+          {
+            "rule": "completed_action",
+            "severity": "warn",
+            "detail": "reports actions as done: confirmed"
+          }
+        ],
+        "email": "**Subject: P2 Major | Cooling alert | INC-BENCH-COOLING-1**\n\nDear Midwest Logistics Corp Team,\n\nWe are notifying you of a facilities cooling incident affecting the hall associated with your Coresite CHI1\u2013CHI2 route. The impact to your circuit has not yet been confirmed.\n\n- **Incident ticket ID:** INC-BENCH-COOLING-1\n- **Impacted circuit:** METRO-3301-ORD-CHI\n- **Detected:** December 1, 2026, at 03:55 UTC\n- **Current physical status:** Two CRAC units are offline, and the row 7 inlet temperature is 36\u00b0C. Utility power is normal. Cooling equipment failure is indicated; the specific fault has not been confirmed.\n- **Technical actions taken by NOC:** No completed mitigation action has been confirmed. Under the cooling-failure runbook, NOC will verify inlet temperatures, coordinate emergency ventilation and reduction of non-critical compute load, and keep core routing on the coolest row. If the temperature continues rising after 20 minutes, NOC will initiate a planned migration off the hall.\n- **Restoration estimate:** No confirmed restoration time is available.\n- **Next scheduled communication:** By December 1, 2026, at 04:25 UTC. We will provide updates every 30 minutes until the hall is under 27\u00b0C.\n\nWe will share confirmed changes in physical conditions, circuit impact, and recovery progress as they become available.\n\nRegards,  \nNetwork Operations Center"
+      },
+      {
+        "seconds": 4.117633542045951,
+        "input_tokens": 1214,
+        "output_tokens": 493,
+        "id": "cooling-2",
+        "cost_usd": 0.007358,
+        "findings": [
+          {
+            "rule": "completed_action",
+            "severity": "warn",
+            "detail": "reports actions as done: confirmed"
+          }
+        ],
+        "email": "**Subject: Cooling incident notification \u2014 INC-BENCH-COOLING-2**\n\nDear Acme Retail Wholesale team,\n\nWe are investigating a cooling incident affecting the facility serving your circuit. The chilled-water plant has tripped and the hot-aisle temperature is rising above 33 \u00b0C. **The circuit remains up**; a service interruption has not been reported.\n\n- **Incident ticket:** INC-BENCH-COOLING-2\n- **Impacted circuit:** IPLC-8812-LON-FRA (Telehouse London Docklands \u2192 Interxion Frankfurt)\n- **Current physical status:** Cooling plant tripped; hot-aisle temperature above 33 \u00b0C. The underlying cause and affected-row inlet temperature have not yet been confirmed.\n- **Technical actions taken by NOC:** The thermal alert has been identified and is being assessed under the datacenter cooling-failure protocol. No on-site remediation has been confirmed. The protocol calls for checking inlet temperatures, opening emergency ventilation, shedding non-critical compute first while keeping core routing on the coolest row, and planning migration if temperatures continue rising after 20 minutes.\n- **Next scheduled communication:** Within 30 minutes of this notice, with updates every 30 minutes until the hall is under 27 \u00b0C.\n\nWe do not yet have a confirmed restoration time. We will provide verified status and mitigation progress in the next scheduled update.\n\nRegards,\nNetwork Operations Center"
+      }
+    ]
+  },
+  "judge": {
+    "gpt-4o-mini": [
+      {
+        "id": "fiber",
+        "seconds": 11.57112412492279,
+        "cost_usd": 0.0009051,
+        "score": 1.0
+      },
+      {
+        "id": "bgp",
+        "seconds": 14.871987666934729,
+        "cost_usd": 0.0008200499999999999,
+        "score": 0.8571428571428571
+      },
+      {
+        "id": "power",
+        "seconds": 11.045926959021017,
+        "cost_usd": 0.0008388,
+        "score": 1.0
+      },
+      {
+        "id": "ddos",
+        "seconds": 11.919782166020013,
+        "cost_usd": 0.0009482999999999999,
+        "score": 0.8888888888888888
+      },
+      {
+        "id": "fiber-metro-2",
+        "seconds": 10.843724375008605,
+        "cost_usd": 0.0008550000000000001,
+        "score": 1.0
+      },
+      {
+        "id": "longhaul-1",
+        "seconds": 13.270245124935172,
+        "cost_usd": 0.0009597,
+        "score": 1.0
+      },
+      {
+        "id": "longhaul-2",
+        "seconds": 15.362227167002857,
+        "cost_usd": 0.0010428,
+        "score": 0.7142857142857143
+      },
+      {
+        "id": "maint-1",
+        "seconds": 12.934514624997973,
+        "cost_usd": 0.00094215,
+        "score": 0.7142857142857143
+      },
+      {
+        "id": "maint-2",
+        "seconds": 12.662468584021553,
+        "cost_usd": 0.0009813,
+        "score": 0.7142857142857143
+      },
+      {
+        "id": "bgp-leak-2",
+        "seconds": 16.910943042021245,
+        "cost_usd": 0.0009903,
+        "score": 0.8888888888888888
+      },
+      {
+        "id": "flap-1",
+        "seconds": 12.894603624939919,
+        "cost_usd": 0.0008899499999999999,
+        "score": 0.8888888888888888
+      },
+      {
+        "id": "flap-2",
+        "seconds": 11.218163582962006,
+        "cost_usd": 0.0008475,
+        "score": 0.7142857142857143
+      },
+      {
+        "id": "ddos-2",
+        "seconds": 14.333619541022927,
+        "cost_usd": 0.00103275,
+        "score": 1.0
+      },
+      {
+        "id": "l7-1",
+        "seconds": 11.745931292069145,
+        "cost_usd": 0.0008594999999999999,
+        "score": 0.7777777777777778
+      },
+      {
+        "id": "l7-2",
+        "seconds": 10.19299508293625,
+        "cost_usd": 0.0007209,
+        "score": 1.0
+      },
+      {
+        "id": "power-2",
+        "seconds": 12.245131958043203,
+        "cost_usd": 0.0008349000000000001,
+        "score": 0.75
+      },
+      {
+        "id": "genset-1",
+        "seconds": 14.914519167039543,
+        "cost_usd": 0.00104505,
+        "score": 1.0
+      },
+      {
+        "id": "genset-2",
+        "seconds": 10.593615083023906,
+        "cost_usd": 0.0008676000000000001,
+        "score": 0.8888888888888888
+      },
+      {
+        "id": "cooling-1",
+        "seconds": 13.256568290991709,
+        "cost_usd": 0.00095235,
+        "score": 1.0
+      },
+      {
+        "id": "cooling-2",
+        "seconds": 11.775986458058469,
+        "cost_usd": 0.0008412,
+        "score": 0.875
+      }
+    ],
+    "gpt-6-sol": [
+      {
+        "id": "fiber",
+        "seconds": 12.552875542081892,
+        "cost_usd": 0.017758,
+        "score": 1.0
+      },
+      {
+        "id": "bgp",
+        "seconds": 12.978950166958384,
+        "cost_usd": 0.019132000000000003,
+        "score": 1.0
+      },
+      {
+        "id": "power",
+        "seconds": 105.08063545799814,
+        "cost_usd": 0.019746000000000003,
+        "score": 1.0
+      },
+      {
+        "id": "ddos",
+        "seconds": 13.145047250087373,
+        "cost_usd": 0.017572,
+        "score": 1.0
+      },
+      {
+        "id": "fiber-metro-2",
+        "seconds": 10.932832667022012,
+        "cost_usd": 0.014802000000000001,
+        "score": 1.0
+      },
+      {
+        "id": "longhaul-1",
+        "seconds": 14.08247416606173,
+        "cost_usd": 0.017288,
+        "score": 1.0
+      },
+      {
+        "id": "longhaul-2",
+        "seconds": 106.37479570799042,
+        "cost_usd": 0.020782000000000002,
+        "score": 1.0
+      },
+      {
+        "id": "maint-1",
+        "seconds": 13.34942083293572,
+        "cost_usd": 0.018454,
+        "score": 1.0
+      },
+      {
+        "id": "maint-2",
+        "seconds": 13.304961125017144,
+        "cost_usd": 0.018288000000000002,
+        "score": 1.0
+      },
+      {
+        "id": "bgp-leak-2",
+        "seconds": 15.032092250068672,
+        "cost_usd": 0.020394000000000002,
+        "score": 1.0
+      },
+      {
+        "id": "flap-1",
+        "seconds": 11.954151042038575,
+        "cost_usd": 0.017964000000000004,
+        "score": 1.0
+      },
+      {
+        "id": "flap-2",
+        "seconds": 102.62287974997889,
+        "cost_usd": 0.018542,
+        "score": 1.0
+      },
+      {
+        "id": "ddos-2",
+        "seconds": 12.25541224994231,
+        "cost_usd": 0.017002000000000003,
+        "score": 1.0
+      },
+      {
+        "id": "l7-1",
+        "seconds": 13.131607874995098,
+        "cost_usd": 0.018196,
+        "score": 1.0
+      },
+      {
+        "id": "l7-2",
+        "seconds": 11.868373375036754,
+        "cost_usd": 0.018586000000000002,
+        "score": 1.0
+      },
+      {
+        "id": "power-2",
+        "seconds": 13.367007749970071,
+        "cost_usd": 0.019502000000000002,
+        "score": 1.0
+      },
+      {
+        "id": "genset-1",
+        "seconds": 104.79772079200484,
+        "cost_usd": 0.021388,
+        "score": 1.0
+      },
+      {
+        "id": "genset-2",
+        "seconds": 12.404846000019461,
+        "cost_usd": 0.018260000000000002,
+        "score": 1.0
+      },
+      {
+        "id": "cooling-1",
+        "seconds": 10.313396999961697,
+        "cost_usd": 0.016692000000000002,
+        "score": 1.0
+      },
+      {
+        "id": "cooling-2",
+        "seconds": 10.878986833035015,
+        "cost_usd": 0.015928,
+        "score": 1.0
+      }
+    ]
+  },
+  "total_cost_usd": 0.5432
+}

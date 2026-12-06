@@ -39,7 +39,7 @@ jobs:
     timeout-minutes: 30
     env:
       OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-      RETRIEVAL_ABSTAIN_THRESHOLD: "0.5"
+      RETRIEVAL_ABSTAIN_THRESHOLD: "-7.0"
       PYTHONPATH: .
     steps:
       - uses: actions/checkout@v4

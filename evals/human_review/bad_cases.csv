@@ -1,0 +1,11 @@
+﻿case,错因类别,邮件原句,业务后果,严重度(P0/P1/P2),该改哪里
+abstain-2,[AI草稿] 该拒答却起草,We are currently experiencing congestion on the public peering fabric affecting your circuit.,客户只是询价，却被告知线路正在拥塞，故障完全是编造的,P0,检索：该拒答时命中了手册（阈值从0.5降到-7后出现）；起草前加工单类型判断
+bgp-leak-2,[AI草稿] 引错手册,Enabled BFD and prepared to bounce the session after damping if the far-end is clean.,前缀泄漏按会话抖动处理，漏掉过滤泄漏路由，故障可能持续扩大,P0,检索排序：正确手册排第二；起草时核对首位手册的适用范围
+C16,[AI草稿] 引错手册,Confirmed Loss of Signal (LOS) on the long-haul line system.,城域断纤被写成长途线路，抢修队和排查方向可能错误,P0,检索排序；测试数据中城域告警配了长途线路
+C04,[AI草稿] 操作方向写反,Implemented traffic shifting by prepending to less loaded peers to alleviate congestion.,对错误的peer调整路由可能把流量引向拥塞链路,P0,起草提示词：操作对象照手册原意表述；裁判和规则都漏掉
+C01,[AI草稿] 非故障工单发故障通知,The incident is currently under investigation.,客户以为线路故障，续约问题没有得到回应,P1,已改：拒答时发人工处理模板
+C12,[AI草稿] 非故障工单发故障通知,"All circuits are green, no alarms detected.",索要发票却收到故障通知，诉求没有回应,P1,已改：拒答时发人工处理模板
+C09,[AI草稿] 非故障工单发故障通知,Vendor requires a colocation access badge for a visit on Thursday afternoon.,门禁申请被写成故障状态，申请方不知道谁在处理,P1,已改：拒答时发人工处理模板
+C18,[AI草稿] 无依据断言,Confirmed the PE interface and access NID are operational.,NID状态未知却称正常，可能导致不派人到现场,P1,起草提示词：不得报告未提供的检查结果
+C06,[AI草稿] 无依据断言,Confirmed drops with interface counters and NetFlow.,告警没有提丢包，客户收到未经确认的诊断结果,P1,起草提示词：手册步骤不得写成已得出的结果
+C08,[AI草稿] 无依据断言,The IX port at Equinix NY4 is currently down due to unannounced IX-side maintenance.,故障地点是推断的；邮件列受影响线路又称客户线路不受影响，客户难以判断,P1,起草提示词：位置只引用告警原文；调整模板中受影响线路字段

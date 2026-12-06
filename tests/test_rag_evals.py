@@ -31,10 +31,8 @@ def test_fiber_cut_rag_faithfulness_and_hallucination(agent):
     draft, circuit, sop_context, guardrail_report = agent.process_alarm(alarm)
 
     # 3. Format context for DeepEval (expects List[str])
-    # FaithfulnessMetric judges RAG grounding against retrieved SOP chunks.
-    # HallucinationMetric requires `context` (not retrieval_context) and should
-    # include every authorized fact: SOP plus telemetry/alarm ground truth.
-    retrieval_context = [sop_context]
+    # Both metrics need every authorized fact (SOP plus telemetry/alarm ground
+    # truth): FaithfulnessMetric reads `retrieval_context`, HallucinationMetric `context`.
     factual_context = [
         sop_context,
         (
@@ -55,7 +53,7 @@ def test_fiber_cut_rag_faithfulness_and_hallucination(agent):
     test_case = LLMTestCase(
         input=f"{alarm.alarm_type}: {alarm.raw_symptom} on circuit {alarm.circuit_id}",
         actual_output=draft.notification_email_body,
-        retrieval_context=retrieval_context,
+        retrieval_context=factual_context,
         context=factual_context,
     )
 
@@ -104,7 +102,12 @@ def test_bgp_route_leak_rag_faithfulness(agent):
     test_case = LLMTestCase(
         input=f"{alarm.alarm_type}: {alarm.raw_symptom}",
         actual_output=draft.notification_email_body,
-        retrieval_context=[sop_context],
+        retrieval_context=[
+            sop_context,
+            f"Incident ID: {alarm.incident_id}. Circuit ID: {alarm.circuit_id}. "
+            f"Client: {circuit['client_name']}. Alarm: {alarm.alarm_type}. "
+            f"Symptom: {alarm.raw_symptom}. Detected At: {alarm.detected_at}.",
+        ],
     )
 
     faithfulness_metric = FaithfulnessMetric(threshold=0.85, model="gpt-4o-mini", include_reason=True)

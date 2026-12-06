@@ -1,4 +1,4 @@
-from src.agent.incident_agent import IncidentAgent
+from src.agent.incident_agent import HUMAN_HANDOFF_EMAIL, IncidentAgent
 from src.schemas import AlarmPayload, IncidentNotificationDraft
 
 
@@ -49,3 +49,5 @@ def test_process_alarm_uses_injected_client(monkeypatch):
     draft, circuit, context, checks = agent.process_alarm(alarm)
     assert draft.client_name == "Goldman & Sachs Trading"
     assert checks["tenant_isolation_passed"] is True
+    # The retriever stub returns no evidence, so the model's email must be replaced.
+    assert draft.notification_email_body == HUMAN_HANDOFF_EMAIL

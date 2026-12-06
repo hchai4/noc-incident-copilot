@@ -1,0 +1,546 @@
+{
+  "judge_model": "gpt-6-sol",
+  "threshold": 0.85,
+  "cases": {
+    "C01": {
+      "sop_only": [
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        }
+      ],
+      "sop_and_telemetry": [
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because the actual output aligns with the retrieval context, with no contradictions identified."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        }
+      ]
+    },
+    "C02": {
+      "sop_only": [
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        }
+      ],
+      "sop_and_telemetry": [
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because the actual output aligns with the retrieval context, with no contradictions. Nice work!"
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because the actual output aligns with the retrieval context, with no contradictions identified. Great job!"
+        }
+      ]
+    },
+    "C03": {
+      "sop_only": [
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because the actual output aligns with the retrieval context, with no contradictions. Great job!"
+        }
+      ],
+      "sop_and_telemetry": [
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        }
+      ]
+    },
+    "C04": {
+      "sop_only": [
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        }
+      ],
+      "sop_and_telemetry": [
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because the actual output aligns with the retrieval context, with no contradictions identified."
+        }
+      ]
+    },
+    "C05": {
+      "sop_only": [
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because the actual output has no contradictions with the retrieval context. Great job!"
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because the actual output aligns with the retrieval context, with no contradictions identified."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        }
+      ],
+      "sop_and_telemetry": [
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        }
+      ]
+    },
+    "C06": {
+      "sop_only": [
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because the actual output aligns with the retrieval context, with no contradictions identified."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context. Great job!"
+        }
+      ],
+      "sop_and_telemetry": [
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        }
+      ]
+    },
+    "C07": {
+      "sop_only": [
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because the actual output has no contradictions with the retrieval context. Great job!"
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        }
+      ],
+      "sop_and_telemetry": [
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because the actual output aligns with the retrieval context, with no contradictions identified. Nicely done!"
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        }
+      ]
+    },
+    "C08": {
+      "sop_only": [
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        }
+      ],
+      "sop_and_telemetry": [
+        {
+          "score": 0.833,
+          "reason": "The score is 0.83 because the actual output incorrectly says circuit DIA-4410-SFO-JFK is impacted; the incident report says customer circuits are unaffected."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because the actual output aligns with the retrieval context, with no contradictions identified. Great job!"
+        },
+        {
+          "score": 0.875,
+          "reason": "The score is 0.88 because the actual output treats DIA-4410-SFO-JFK as an affected customer circuit, but the incident record says customer circuits were unaffected."
+        }
+      ]
+    },
+    "C09": {
+      "sop_only": [
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because the actual output aligns with the retrieval context, with no contradictions. Great job!"
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context. Well done!"
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because the actual output aligns with the retrieval context, with no contradictions identified."
+        }
+      ],
+      "sop_and_telemetry": [
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        }
+      ]
+    },
+    "C10": {
+      "sop_only": [
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because the actual output aligns with the retrieval context, with no contradictions identified. Great job!"
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because the actual output aligns with the retrieval context, with no contradictions. Great job!"
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        }
+      ],
+      "sop_and_telemetry": [
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because the actual output has no contradictions with the retrieval context. Nicely done!"
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because the actual output aligns with the retrieval context, with no contradictions identified."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        }
+      ]
+    },
+    "C11": {
+      "sop_only": [
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because the actual output aligns with the retrieval context, with no contradictions identified. Great job!"
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because the actual output aligns with the retrieval context, with no contradictions identified. Great job!"
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        }
+      ],
+      "sop_and_telemetry": [
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        }
+      ]
+    },
+    "C12": {
+      "sop_only": [
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output is consistent with the retrieval context."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        }
+      ],
+      "sop_and_telemetry": [
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because the actual output aligns with the retrieval context, with no contradictions identified."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        }
+      ]
+    },
+    "C13": {
+      "sop_only": [
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because the actual output aligns with the retrieval context, with no contradictions identified. Nice work!"
+        }
+      ],
+      "sop_and_telemetry": [
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output is consistent with the retrieval context."
+        }
+      ]
+    },
+    "C14": {
+      "sop_only": [
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because the actual output has no contradictions with the retrieval context. Great job!"
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        }
+      ],
+      "sop_and_telemetry": [
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        }
+      ]
+    },
+    "C15": {
+      "sop_only": [
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because the actual output aligns with the retrieval context, with no contradictions identified."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because the actual output aligns with the retrieval context, with no contradictions identified. Great job!"
+        }
+      ],
+      "sop_and_telemetry": [
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because the actual output aligns with the retrieval context, with no contradictions identified."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        }
+      ]
+    },
+    "C16": {
+      "sop_only": [
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        }
+      ],
+      "sop_and_telemetry": [
+        {
+          "score": 0.833,
+          "reason": "The score is 0.83 because the actual output places the reported loss of light on the long-haul line system, while the retrieval context places it on a downtown metro ring."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because the actual output aligns with the retrieval context, with no contradictions identified."
+        },
+        {
+          "score": 0.833,
+          "reason": "The score is 0.83 because the actual output describes the loss of light as occurring on a long-haul line system, while the retrieval context places it on a downtown metro ring."
+        }
+      ]
+    },
+    "C17": {
+      "sop_only": [
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because the actual output aligns with the retrieval context, with no contradictions. Great job!"
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because the actual output aligns with the retrieval context, with no contradictions identified. Great work!"
+        }
+      ],
+      "sop_and_telemetry": [
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because the actual output aligns with the retrieval context; no contradictions were identified. Great job!"
+        }
+      ]
+    },
+    "C18": {
+      "sop_only": [
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because the actual output aligns with the retrieval context, with no contradictions identified."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context. Nice work!"
+        }
+      ],
+      "sop_and_telemetry": [
+        {
+          "score": 0.857,
+          "reason": "The score is 0.86 because the actual output claims the PE interface or access NID is operational, but the context only shows the customer attachment protocol is down and BFD to the CPE is dead; it does not confirm either device is operational."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context."
+        },
+        {
+          "score": 1.0,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns with the retrieval context. Nice work!"
+        }
+      ]
+    }
+  }
+}
